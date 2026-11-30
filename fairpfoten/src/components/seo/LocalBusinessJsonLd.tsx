@@ -5,7 +5,6 @@ import { isPlaceholder } from "@/lib/placeholder";
  * Strukturierte Daten für lokale Suchergebnisse (schema.org).
  * Es werden nur Angaben ausgegeben, die tatsächlich bekannt sind –
  * Platzhalter werden automatisch weggelassen.
- *
  */
 export function LocalBusinessJsonLd() {
   const { contact, address } = siteConfig;
@@ -17,6 +16,7 @@ export function LocalBusinessJsonLd() {
     description: siteConfig.description,
     url: siteConfig.url,
     image: `${siteConfig.url}/images/trainerin-mit-hund.jpg`,
+    logo: `${siteConfig.url}/images/logo.jpg`,
     founder: { "@type": "Person", name: siteConfig.trainer.name },
     address: {
       "@type": "PostalAddress",
@@ -30,10 +30,21 @@ export function LocalBusinessJsonLd() {
   if (contact.phone) data.telephone = contact.phone;
   if (contact.area && !isPlaceholder(contact.area)) data.areaServed = contact.area;
 
+  // Seitenname, den Google über dem Suchergebnis anzeigt (statt der nackten Domain)
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: `${siteConfig.name} ${siteConfig.subtitle}`,
+    alternateName: siteConfig.name,
+    url: `${siteConfig.url}/`,
+  };
+
+  const json = (value: unknown) => ({ __html: JSON.stringify(value).replace(/</g, "\\u003c") });
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={json(website)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={json(data)} />
+    </>
   );
 }
