@@ -86,8 +86,10 @@ export type Ratings = Record<RatingCategoryId, number>;
 /** Eine veröffentlichte Bewertung (nur mit Einverständnis der Person). */
 export interface Testimonial {
   ratings: Ratings;
-  /** Kommentar (optional). */
+  /** Vollständiger Kommentar (optional), Absätze durch eine Leerzeile getrennt. */
   comment?: string;
+  /** Wörtlicher Auszug aus dem Kommentar für die Karten (optional). */
+  highlight?: string;
   /** Anzeigename, z. B. "Anna mit Charlie". Leer = „Anonym“. */
   author?: string;
   /** Monat der Bewertung als "YYYY-MM", z. B. "2026-11". */

@@ -137,7 +137,8 @@ Anfrageformular. Jede Karte verlinkt auf `/anfrage?angebot=<id>` und wählt das 
 | Name, Kurzbio, Kontakt, Gebiet    | `src/config/site.ts`        |
 | Social-Media-Links                | `src/config/site.ts` → `social` |
 | FAQ (Antworten ergänzen)          | `src/data/faq.ts`           |
-| Kundenstimmen, Hunde, Qualifikationen | `src/data/people.ts`    |
+| Hunde, Qualifikationen            | `src/data/people.ts`        |
+| Kundenstimmen / Bewertungen       | `src/data/testimonials.ts`  |
 | Grundbedürfnisse & Leitsatz       | `src/data/needs.ts`         |
 | Texte der Über-mich-Seite         | `src/app/ueber-mich/page.tsx` |
 | Impressum / Datenschutz           | `src/app/impressum/page.tsx`, `src/app/datenschutz/page.tsx` |
@@ -210,9 +211,12 @@ E-Mail an die Trainerin (wie beim Anfrageformular).
 
 - **Link verteilen:** `https://www.fairpfoten.online/feedback/` nach dem Training per Messenger, E-Mail
   oder als QR-Code. Die Seite ist bewusst nicht im Hauptmenü (nur im Footer) und für Suchmaschinen gesperrt.
-- **Veröffentlichen:** Nur Feedback mit „Ja, gerne“ in `src/data/people.ts` unter `testimonials`
-  eintragen (Format steht dort als Kommentar). Sobald mindestens ein Eintrag existiert, erscheint auf der
-  Startseite der Bereich „Was Mensch-Hund-Teams sagen“ mit Durchschnittswerten je Kategorie.
+- **Veröffentlichen:** Nur Feedback mit „Ja …“ in `src/data/testimonials.ts` eintragen (Regeln und
+  Format stehen oben in der Datei): vollständiger Kommentar in `comment`, optional ein wörtlicher
+  Lieblingssatz in `highlight`. Die Original-E-Mails bleiben als Nachweis im Postfach der Trainerin.
+- **Anzeige:** Auf der Startseite erscheinen die Bewertungen als Karten zum Durchklicken (Pfeile, Punkte,
+  Pfeiltasten, Wischen; „Ganzes Feedback lesen“ klappt den vollständigen Text auf). Daneben stehen
+  Gesamtbewertung, Durchschnitt je Kategorie und die Anzahl der Bewertungen – automatisch berechnet.
 - **Pflichthinweis:** Unter den Bewertungen steht, dass sie geprüft werden (§ 5b Abs. 3 UWG,
   Text in `src/config/feedback.ts`). Keine erfundenen oder gekauften Bewertungen eintragen.
 - **Kategorien und Texte** ändern: `src/config/feedback.ts`.
@@ -351,5 +355,4 @@ Stand: Fragebogen von Stefanie Rathmer eingearbeitet. Es fehlen noch bzw. sind z
   wurden aus den Angaben abgeleitet – bitte von der Trainerin gegenlesen lassen
 - Dauer der Lernkontrolle
 - Fotos in hoher Auflösung (Startseite, Porträt) und Logo als SVG
-- Kundenstimmen (Bereich ist ausgeblendet, solange keine vorliegen)
 - Datenschutzerklärung und Impressum vor dem Livegang rechtlich prüfen lassen (z. B. Generator oder Anwalt)
