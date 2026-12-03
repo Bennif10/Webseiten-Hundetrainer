@@ -2,9 +2,11 @@
 
 import { CheckCircle2, Send } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { directSend } from "@/config/hosting";
 import { buildContactEmail, toMailtoUrl } from "@/lib/mail";
+import { sendDraft, type SendResult } from "@/lib/send";
 import {
   hasErrors,
   validateConsent,
@@ -14,6 +16,7 @@ import {
   validateRequired,
   type FieldErrors,
 } from "@/lib/validation";
+import { DirectSendNotice, Honeypot, SendError, SendSuccess } from "./DirectSend";
 import { ConsentCheckbox, InputField, TextareaField } from "./Field";
 import { MailtoNotice } from "./MailtoNotice";
 
@@ -24,14 +27,26 @@ export function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<FieldErrors<Fields>>({});
   const [sent, setSent] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [sending, setSending] = useState(false);
+  const inFlight = useRef(false); // sperrt sofort, auch bei Doppelklick
+  const [sendError, setSendError] = useState<Exclude<SendResult, "sent"> | null>(null);
+
+  const draft = buildContactEmail({
+    name: values.name.trim(),
+    email: values.email.trim(),
+    phone: values.phone.trim() || undefined,
+    message: values.message.trim(),
+  });
 
   const set = (key: keyof typeof values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
     if (errors[key]) setErrors((err) => ({ ...err, [key]: undefined }));
   };
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (inFlight.current) return;
     const next: FieldErrors<Fields> = {
       name: validateName(values.name),
       email: validateEmail(values.email),
@@ -45,15 +60,35 @@ export function ContactForm() {
       if (first) document.getElementById(first === "consent" ? "contact-consent" : first)?.focus();
       return;
     }
-    window.location.href = toMailtoUrl(
-      buildContactEmail({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        phone: values.phone.trim() || undefined,
-        message: values.message.trim(),
-      }),
-    );
+    if (directSend) {
+      inFlight.current = true;
+      setSending(true);
+      setSendError(null);
+      const result = await sendDraft(draft, values.email.trim(), website);
+      inFlight.current = false;
+      setSending(false);
+      if (result === "sent") {
+        // Eingaben nach dem Versand verwerfen
+        setValues({ name: "", email: "", phone: "", message: "" });
+        setConsent(false);
+        setSent(true);
+      } else {
+        setSendError(result);
+      }
+      return;
+    }
+    window.location.assign(toMailtoUrl(draft));
     setSent(true);
+  }
+
+  if (sent && directSend) {
+    return (
+      <SendSuccess
+        title="Deine Nachricht ist unterwegs!"
+        text="Danke! Ich melde mich per E-Mail bei dir. Falls du nichts hörst, schau bitte auch im Spam-Ordner nach."
+        onReset={() => setSent(false)}
+      />
+    );
   }
 
   if (sent) {
@@ -121,10 +156,12 @@ export function ContactForm() {
         </Link>
         .
       </ConsentCheckbox>
-      <MailtoNotice />
-      <Button type="submit" size="lg" className="w-full sm:w-auto">
+      {directSend ? <DirectSendNotice /> : <MailtoNotice />}
+      <Honeypot value={website} onChange={setWebsite} />
+      {sendError && <SendError result={sendError} draft={draft} />}
+      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={sending}>
         <Send className="size-4" aria-hidden />
-        Nachricht vorbereiten
+        {directSend ? (sending ? "Wird gesendet …" : "Nachricht senden") : "Nachricht vorbereiten"}
       </Button>
     </form>
   );

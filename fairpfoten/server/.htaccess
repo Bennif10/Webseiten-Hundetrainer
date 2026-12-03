@@ -1,0 +1,21 @@
+# Apache-Einstellungen für den Webspace
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<FilesMatch "^(mail-config.*\.php|CNAME|\.nojekyll)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\.fairpfoten\.online$ [NC]
+  RewriteCond %{HTTP_HOST} fairpfoten\.online$ [NC]
+  RewriteRule ^ https://www.fairpfoten.online%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+</IfModule>

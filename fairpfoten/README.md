@@ -202,6 +202,14 @@ Bestätigungsseite kopiert werden. Das wird auf der Website transparent kommuniz
 
 ---
 
+## Direktversand (vorbereitet, noch nicht aktiv)
+
+Mit `npm run build:webspace` senden Anfrage- und Kontaktformular direkt über `server/api/anfrage.php` (PHP, ohne
+Datenbank). Der normale Build für GitHub Pages öffnet weiter das E-Mail-Programm. Einrichtung:
+`docs/Direktversand-einrichten.md`.
+
+---
+
 ## Feedback & Kundenstimmen
 
 Kundinnen und Kunden bewerten ihr Training auf **/feedback** – ohne Konto, mit 1–5 Sternen in drei

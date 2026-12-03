@@ -1,4 +1,5 @@
 import { LegalPage } from "@/components/sections/LegalPage";
+import { directSend, requireWebspaceProvider } from "@/config/hosting";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,8 +14,8 @@ const LAST_UPDATED = "November 2026";
 
 /**
  * Datenschutzerklärung.
- * Die technischen Angaben (Hosting über GitHub Pages, keine Cookies, kein Tracking,
- * selbst gehostete Schriften, mailto-Formulare) beschreiben den aktuellen Stand des Codes.
+ * Hosting- und Formulartext richten sich nach src/config/hosting.ts (GitHub Pages mit
+ * E-Mail-Programm oder Webspace mit Direktversand).
  * Werden Dienste ergänzt (z. B. Karten, Videos, Analyse), muss dieser Text angepasst werden.
  */
 export default function PrivacyPage() {
@@ -40,32 +41,7 @@ export default function PrivacyPage() {
         E-Mail: {contact.email}
       </p>
 
-      <h2>2. Hosting über GitHub Pages</h2>
-      <p>
-        Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street,
-        San Francisco, CA 94107, USA.
-      </p>
-      <p>
-        Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und
-        Uhrzeit des Abrufs, die aufgerufene Seite sowie Informationen zu Browser und Betriebssystem. GitHub speichert die
-        IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Ohne diese Verarbeitung kann die Website nicht ausgeliefert
-        werden.
-      </p>
-      <p>
-        Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website
-        (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data
-        Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission
-        (Art. 45 DSGVO). Weitere Informationen findest du in der{" "}
-        <a
-          href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-sage-800 underline"
-        >
-          Datenschutzerklärung von GitHub
-        </a>
-        .
-      </p>
+      {directSend ? <WebspaceHosting /> : <GithubHosting />}
 
       <h2>3. Cookies und Tracking</h2>
       <p>
@@ -79,12 +55,7 @@ export default function PrivacyPage() {
         Verbindung zu Servern von Google oder anderen Schriftanbietern statt.
       </p>
 
-      <h2>5. Kontakt-, Anfrage- und Feedbackformular</h2>
-      <p>
-        Kontakt-, Anfrage- und Feedbackformular übermitteln keine Daten an einen Server. Deine Eingaben werden ausschließlich in
-        deinem Browser zu einer E-Mail zusammengestellt; beim Absenden öffnet sich dein eigenes E-Mail-Programm. Die Daten
-        erreichen mich erst, wenn du diese E-Mail selbst abschickst. Für die weitere Verarbeitung gilt Abschnitt 6.
-      </p>
+      {directSend ? <DirectSendSection /> : <MailtoSection />}
 
       <h2>6. Kontakt per E-Mail oder Telefon</h2>
       <p>
@@ -130,5 +101,97 @@ export default function PrivacyPage() {
       <h2>9. Stand</h2>
       <p>{LAST_UPDATED}</p>
     </LegalPage>
+  );
+}
+
+function GithubHosting() {
+  return (
+    <>
+      <h2>2. Hosting über GitHub Pages</h2>
+      <p>
+        Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street,
+        San Francisco, CA 94107, USA.
+      </p>
+      <p>
+        Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere deine IP-Adresse, Datum und
+        Uhrzeit des Abrufs, die aufgerufene Seite sowie Informationen zu Browser und Betriebssystem. GitHub speichert die
+        IP-Adresse nach eigenen Angaben zu Sicherheitszwecken. Ohne diese Verarbeitung kann die Website nicht ausgeliefert
+        werden.
+      </p>
+      <p>
+        Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Website
+        (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist nach dem EU-U.S. Data
+        Privacy Framework zertifiziert; die Übermittlung stützt sich auf den Angemessenheitsbeschluss der EU-Kommission
+        (Art. 45 DSGVO). Weitere Informationen findest du in der{" "}
+        <a
+          href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sage-800 underline"
+        >
+          Datenschutzerklärung von GitHub
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
+function WebspaceHosting() {
+  const provider = requireWebspaceProvider();
+  return (
+    <>
+      <h2>2. Hosting</h2>
+      <p>
+        Diese Website und der Formularversand laufen bei {provider.name}, {provider.address}. Mit dem Anbieter besteht
+        ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).
+      </p>
+      <p>
+        Beim Aufruf werden technisch notwendige Daten verarbeitet, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene
+        Seite sowie Angaben zu Browser und Betriebssystem. Server-Protokolle werden für {provider.logRetention}
+        {" "}aufbewahrt. Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren Bereitstellung der Website
+        (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der{" "}
+        <a href={provider.privacyUrl} target="_blank" rel="noopener noreferrer" className="text-sage-800 underline">
+          Datenschutzerklärung des Anbieters
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
+function MailtoSection() {
+  return (
+    <>
+      <h2>5. Kontakt-, Anfrage- und Feedbackformular</h2>
+      <p>
+        Kontakt-, Anfrage- und Feedbackformular übermitteln keine Daten an einen Server. Deine Eingaben werden ausschließlich in
+        deinem Browser zu einer E-Mail zusammengestellt; beim Absenden öffnet sich dein eigenes E-Mail-Programm. Die Daten
+        erreichen mich erst, wenn du diese E-Mail selbst abschickst. Für die weitere Verarbeitung gilt Abschnitt 6.
+      </p>
+    </>
+  );
+}
+
+function DirectSendSection() {
+  return (
+    <>
+      <h2>5. Kontakt-, Anfrage- und Feedbackformular</h2>
+      <p>
+        Wenn du das Kontakt- oder Anfrageformular absendest, werden deine Angaben verschlüsselt an den Webserver
+        übertragen und von dort als E-Mail an mich weitergeleitet. Die Website speichert die Inhalte nicht. Die E-Mail
+        selbst liegt anschließend in meinem Postfach; dafür gilt Abschnitt 6. Die beteiligten Mailserver führen für kurze
+        Zeit technische Versandprotokolle.
+      </p>
+      <p>
+        Zum Schutz vor Missbrauch wird beim Absenden ein aus deiner IP-Adresse berechneter, nicht im Klartext lesbarer
+        Wert mit Uhrzeit abgelegt. Er wird eine Stunde lang berücksichtigt und beim nächsten Absenden danach gelöscht
+        (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <p>
+        Das Feedbackformular stellt deine Eingaben nur in deinem Browser zu einer E-Mail zusammen und öffnet dein eigenes
+        E-Mail-Programm. Sie erreichen mich erst, wenn du diese E-Mail selbst abschickst.
+      </p>
+    </>
   );
 }

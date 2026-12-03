@@ -3,14 +3,17 @@
 import { CheckCircle2, Copy, Send } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ConsentCheckbox, InputField, TextareaField } from "@/components/forms/Field";
+import { DirectSendNotice, Honeypot, SendError, SendSuccess } from "@/components/forms/DirectSend";
 import { MailtoNotice } from "@/components/forms/MailtoNotice";
 import { Button } from "@/components/ui/Button";
+import { directSend } from "@/config/hosting";
 import { inquiryConfig } from "@/config/inquiry";
 import { siteConfig } from "@/config/site";
 import { getServiceById, inquirableServices } from "@/data/services";
 import { buildInquiryEmail, getQuestionsFor, toMailtoUrl, type EmailDraft } from "@/lib/mail";
+import { sendDraft, type SendResult } from "@/lib/send";
 import {
   hasErrors,
   validateConsent,
@@ -50,7 +53,22 @@ function Step({ number, title, intro, id, children }: { number: number; title: s
   );
 }
 
+/** Nach erfolgreichem Direktversand wird das Formular samt Eingaben verworfen. */
 export function InquiryWidget() {
+  const [sent, setSent] = useState(false);
+  if (sent) {
+    return (
+      <SendSuccess
+        title="Deine Anfrage ist unterwegs!"
+        text="Danke! Ich melde mich per E-Mail mit einem Terminvorschlag bei dir. Falls du nichts hörst, schau bitte auch im Spam-Ordner nach."
+        onReset={() => setSent(false)}
+      />
+    );
+  }
+  return <InquiryForm onSent={() => setSent(true)} />;
+}
+
+function InquiryForm({ onSent }: { onSent: () => void }) {
   const searchParams = useSearchParams();
 
   const [serviceId, setServiceId] = useState<string | null>(() => {
@@ -67,6 +85,10 @@ export function InquiryWidget() {
   const [errors, setErrors] = useState<FieldErrors<Fields>>({});
   const [sentDraft, setSentDraft] = useState<EmailDraft | null>(null);
   const [copied, setCopied] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [sending, setSending] = useState(false);
+  const inFlight = useRef(false); // sperrt sofort, auch bei Doppelklick
+  const [sendError, setSendError] = useState<Exclude<SendResult, "sent"> | null>(null);
 
   const service = serviceId ? getServiceById(serviceId) : undefined;
   const questions = getQuestionsFor(service);
@@ -94,8 +116,9 @@ export function InquiryWidget() {
     if (key !== "message") clearError(key);
   };
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (inFlight.current) return;
     const next: FieldErrors<Fields> = {
       service: serviceId ? undefined : "Bitte wähle ein Angebot.",
       time:
@@ -114,6 +137,22 @@ export function InquiryWidget() {
       const el = target && document.getElementById(target[1]);
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       if (el instanceof HTMLInputElement) el.focus({ preventScroll: true });
+      return;
+    }
+
+    if (directSend) {
+      inFlight.current = true;
+      setSending(true);
+      setSendError(null);
+      const result = await sendDraft(draft, values.email.trim(), website);
+      inFlight.current = false;
+      setSending(false);
+      if (result === "sent") {
+        onSent();
+        window.scrollTo({ top: 0 });
+      } else {
+        setSendError(result);
+      }
       return;
     }
 
@@ -323,10 +362,12 @@ export function InquiryWidget() {
         </details>
 
         <div className="space-y-4">
-          <MailtoNotice />
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
+          {directSend ? <DirectSendNotice /> : <MailtoNotice />}
+          <Honeypot value={website} onChange={setWebsite} />
+          {sendError && <SendError result={sendError} draft={draft} />}
+          <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={sending}>
             <Send className="size-4" aria-hidden />
-            E-Mail vorbereiten
+            {directSend ? (sending ? "Wird gesendet …" : "Anfrage senden") : "E-Mail vorbereiten"}
           </Button>
         </div>
       </div>
