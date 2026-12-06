@@ -18,7 +18,7 @@ interface Web3FormsConfig {
 }
 
 export const web3forms: Web3FormsConfig = {
-  enabled: false,
+  enabled: true,
   accessKey: "00e2a92d-6d5a-4099-a9a3-d3d9c6779b67",
   endpoint: "https://api.web3forms.com/submit",
 };
