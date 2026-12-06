@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Trainingsangebote",
   description:
-    "Gassi-Service, Telefonberatung, Walk & Talk, Lernkontrolle, Gruppen- und Einzelintensivtag, Welpenpaket und Seminare: die Angebote von Steffis Rat Hundetraining in Ebersbach und Umgebung – mit Preisen.",
+    "Gassi-Service, Telefonberatung, Walk & Talk, Lernkontrolle, Gruppen- und Einzelintensivtag, Welpenpaket und Seminare: die Angebote von Steffisrat Hundetraining in Ebersbach und Umgebung – mit Preisen.",
   path: "/trainingsangebote",
 });
 

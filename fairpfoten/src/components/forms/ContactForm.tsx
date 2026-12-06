@@ -1,7 +1,6 @@
 "use client";
 
 import { CheckCircle2, Send } from "lucide-react";
-import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { directSend } from "@/config/hosting";
@@ -17,6 +16,7 @@ import {
   type FieldErrors,
 } from "@/lib/validation";
 import { DirectSendNotice, Honeypot, SendError, SendSuccess } from "./DirectSend";
+import { ConsentText } from "./ConsentText";
 import { ConsentCheckbox, InputField, TextareaField } from "./Field";
 import { MailtoNotice } from "./MailtoNotice";
 
@@ -149,12 +149,7 @@ export function ContactForm() {
         }}
         error={errors.consent}
       >
-        Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere
-        Informationen in der{" "}
-        <Link href="/datenschutz" className="text-sage-800 underline underline-offset-2 hover:text-sage-900">
-          Datenschutzerklärung
-        </Link>
-        .
+        <ConsentText />
       </ConsentCheckbox>
       {directSend ? <DirectSendNotice /> : <MailtoNotice />}
       <Honeypot value={website} onChange={setWebsite} />

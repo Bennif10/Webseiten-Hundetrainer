@@ -29,6 +29,7 @@ export function LocalBusinessJsonLd() {
   if (!isContactEmailPlaceholder) data.email = contact.email;
   if (contact.phone) data.telephone = contact.phone;
   if (contact.area && !isPlaceholder(contact.area)) data.areaServed = contact.area;
+  if (siteConfig.social.length > 0) data.sameAs = siteConfig.social.map((s) => s.href);
 
   // Seitenname, den Google über dem Suchergebnis anzeigt (statt der nackten Domain)
   const website = {

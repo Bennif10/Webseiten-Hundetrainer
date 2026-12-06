@@ -1,12 +1,32 @@
 /**
- * Hosting und Direktversand.
+ * Hosting und Versandweg der Formulare.
  *
- * Solange NEXT_PUBLIC_FORM_ENDPOINT leer ist (GitHub Pages), öffnen die
- * Formulare das E-Mail-Programm. Mit gesetztem Endpunkt (Webspace-Build,
- * `npm run build:webspace`) senden Anfrage- und Kontaktformular direkt.
+ * - "webspace": NEXT_PUBLIC_FORM_ENDPOINT gesetzt (`npm run build:webspace`), eigenes PHP-Skript
+ * - "web3forms": Versand über den Dienst Web3Forms (web3forms.enabled = true)
+ * - "mailto": Formulare öffnen das E-Mail-Programm (Standard)
+ *
+ * Datenschutzerklärung, Einwilligungstext und Hinweise passen sich automatisch an.
  */
 export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
-export const directSend = formEndpoint !== "";
+
+interface Web3FormsConfig {
+  /** Nur nach Freigabe einschalten: Übermittlung in die USA ohne AVV (siehe Datenschutzerklärung). */
+  enabled: boolean;
+  /** Öffentlicher Access Key – darf laut Web3Forms im Quelltext stehen. */
+  accessKey: string;
+  endpoint: string;
+}
+
+export const web3forms: Web3FormsConfig = {
+  enabled: false,
+  accessKey: "00e2a92d-6d5a-4099-a9a3-d3d9c6779b67",
+  endpoint: "https://api.web3forms.com/submit",
+};
+
+export type Delivery = "webspace" | "web3forms" | "mailto";
+
+export const delivery: Delivery = formEndpoint !== "" ? "webspace" : web3forms.enabled ? "web3forms" : "mailto";
+export const directSend = delivery !== "mailto";
 
 interface WebspaceProvider {
   /** Firma laut Vertrag */

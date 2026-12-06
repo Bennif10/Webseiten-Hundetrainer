@@ -8,7 +8,7 @@ mit eigener `package.json`, eigener README und eigenen Abhängigkeiten.
 
 | Ordner                         | Kunde                              | Status                                  |
 | ------------------------------ | ---------------------------------- | --------------------------------------- |
-| [`fairpfoten/`](./fairpfoten)  | Steffis Rat Hundetraining          | Live über GitHub Pages: https://www.steffisrat-hundetraining.de |
+| [`fairpfoten/`](./fairpfoten)  | Steffisrat Hundetraining          | Live über GitHub Pages: https://www.steffisrat-hundetraining.de |
 
 ## Ein Projekt lokal starten
 

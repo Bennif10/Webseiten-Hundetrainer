@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = {
   ...pageMetadata({
     title: "Feedback geben",
-    description: "Wie war dein Training bei Steffis Rat Hundetraining? Vergib Sterne und teile deine Erfahrung.",
+    description: "Wie war dein Training bei Steffisrat Hundetraining? Vergib Sterne und teile deine Erfahrung.",
     path: "/feedback",
   }),
   // Die Seite ist für Kundinnen und Kunden gedacht – nicht für Suchmaschinen.

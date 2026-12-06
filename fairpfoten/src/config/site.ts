@@ -20,14 +20,14 @@ const address: PostalAddress = {
  * Alle mit placeholder(…) markierten Werte müssen vor dem Livegang ersetzt werden.
  */
 export const siteConfig = {
-  name: "Steffis Rat",
+  name: "Steffisrat",
   subtitle: "Hundetraining",
   /** Claim aus dem Referenzplakat. */
   tagline: "mit Herz und Haltung.",
   /** Kernbotschaft aus dem Referenzplakat. */
   claim: "Individuell. Fair. Klar. Mit Herz.",
   description:
-    "Steffis Rat Hundetraining in Ebersbach und Umgebung – mit Herz und Haltung. Training nach der Hundeteamschule Anita Balser: fair, klar und individuell für jedes Mensch-Hund-Team.",
+    "Steffisrat Hundetraining in Ebersbach und Umgebung – mit Herz und Haltung. Training nach der Hundeteamschule Anita Balser: fair, klar und individuell für jedes Mensch-Hund-Team.",
   /** Wird für Sitemap, Open Graph und kanonische URLs verwendet. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.steffisrat-hundetraining.de",
   locale: "de_DE",
@@ -51,7 +51,10 @@ export const siteConfig = {
   address,
 
   /** Social-Media-Profile – leer lassen, solange keine vorhanden sind. */
-  social: [] as SocialLink[],
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/steff1srat/" },
+    { label: "Facebook", href: "https://www.facebook.com/stefanie.follert.5" },
+  ] as SocialLink[],
 } as const;
 
 /** true, solange noch keine echte E-Mail-Adresse hinterlegt ist. */

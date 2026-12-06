@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Impressum",
-  description: "Impressum von Steffis Rat Hundetraining – Stefanie Rathmer.",
+  description: "Impressum von Steffisrat Hundetraining – Stefanie Rathmer.",
   path: "/impressum",
 });
 

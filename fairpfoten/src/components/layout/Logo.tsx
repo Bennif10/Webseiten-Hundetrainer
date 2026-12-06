@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 /**
- * Logo (Zeichnung von Elli und Milla) + Wortmarke „Steffis Rat“.
+ * Logo (Zeichnung von Elli und Milla) + Wortmarke „Steffisrat“.
  * Bilddatei: public/images/logo.jpg (320 × 320 px).
  */
 export function Logo({ className, light = false }: { className?: string; light?: boolean }) {

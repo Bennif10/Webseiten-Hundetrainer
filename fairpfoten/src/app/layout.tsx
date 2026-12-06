@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "/images/trainerin-mit-hund.jpg",
         width: 615,
         height: 436,
-        alt: "Stefanie Rathmer von Steffis Rat umarmt lachend ihren Border Collie",
+        alt: "Stefanie Rathmer von Steffisrat umarmt lachend ihren Border Collie",
       },
     ],
   },

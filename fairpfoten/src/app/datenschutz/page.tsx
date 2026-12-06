@@ -1,16 +1,16 @@
 import { LegalPage } from "@/components/sections/LegalPage";
-import { directSend, requireWebspaceProvider } from "@/config/hosting";
+import { delivery, requireWebspaceProvider } from "@/config/hosting";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Datenschutzerklärung",
-  description: "Datenschutzerklärung von Steffis Rat Hundetraining.",
+  description: "Datenschutzerklärung von Steffisrat Hundetraining.",
   path: "/datenschutz",
 });
 
 /** Datum der letzten inhaltlichen Änderung – bei Anpassungen aktualisieren. */
-const LAST_UPDATED = "November 2026";
+const LAST_UPDATED = "Dezember 2026";
 
 /**
  * Datenschutzerklärung.
@@ -41,12 +41,16 @@ export default function PrivacyPage() {
         E-Mail: {contact.email}
       </p>
 
-      {directSend ? <WebspaceHosting /> : <GithubHosting />}
+      {delivery === "webspace" ? <WebspaceHosting /> : <GithubHosting />}
 
       <h2>3. Cookies und Tracking</h2>
       <p>
         Diese Website setzt keine Cookies und verwendet keine Analyse-, Tracking- oder Marketingdienste. Es werden keine
         Inhalte von Drittanbietern (z. B. Karten, Videos oder Social-Media-Plugins) eingebunden.
+      </p>
+      <p>
+        Auf meine Seiten bei Instagram und Facebook verweise ich nur mit einfachen Links. Erst wenn du einen solchen Link
+        anklickst, verlässt du diese Website; für die Verarbeitung dort ist Meta Platforms Ireland Ltd. verantwortlich.
       </p>
 
       <h2>4. Schriftarten</h2>
@@ -55,7 +59,9 @@ export default function PrivacyPage() {
         Verbindung zu Servern von Google oder anderen Schriftanbietern statt.
       </p>
 
-      {directSend ? <DirectSendSection /> : <MailtoSection />}
+      {delivery === "webspace" && <DirectSendSection />}
+      {delivery === "web3forms" && <Web3FormsSection />}
+      {delivery === "mailto" && <MailtoSection />}
 
       <h2>6. Kontakt per E-Mail oder Telefon</h2>
       <p>
@@ -168,6 +174,41 @@ function MailtoSection() {
         Kontakt-, Anfrage- und Feedbackformular übermitteln keine Daten an einen Server. Deine Eingaben werden ausschließlich in
         deinem Browser zu einer E-Mail zusammengestellt; beim Absenden öffnet sich dein eigenes E-Mail-Programm. Die Daten
         erreichen mich erst, wenn du diese E-Mail selbst abschickst. Für die weitere Verarbeitung gilt Abschnitt 6.
+      </p>
+    </>
+  );
+}
+
+function Web3FormsSection() {
+  return (
+    <>
+      <h2>5. Kontakt-, Anfrage- und Feedbackformular</h2>
+      <p>
+        Wenn du das Kontakt- oder Anfrageformular absendest, werden deine Angaben (Name, E-Mail-Adresse, ggf.
+        Telefonnummer und dein Nachrichtentext) verschlüsselt an den Formulardienst Web3Forms übertragen und von dort als
+        E-Mail an mich weitergeleitet. Anbieter ist Web3Creative, Kerala, Indien; die Server stehen in den USA. Nach
+        eigenen Angaben speichert Web3Forms die Formularinhalte nicht dauerhaft; Server-Protokolle (u. a. IP-Adresse)
+        werden nach spätestens zwei Monaten gelöscht. Diese Website selbst speichert deine Eingaben nicht. Die E-Mail
+        liegt anschließend in meinem Postfach; dafür gilt Abschnitt 6.
+      </p>
+      <p>
+        Für die USA und Indien gibt es für diesen Anbieter keinen Angemessenheitsbeschluss der EU-Kommission, und es
+        bestehen keine geeigneten Garantien wie Standardvertragsklauseln. Die Übermittlung erfolgt deshalb nur mit deiner
+        ausdrücklichen Einwilligung, die du über das Kontrollkästchen im Formular erteilst (Art. 6 Abs. 1 lit. a und Art.
+        49 Abs. 1 lit. a DSGVO). Mögliches Risiko: Behörden in diesen Ländern könnten auf die Daten zugreifen, ohne dass
+        dir dort wirksame Rechtsbehelfe zur Verfügung stehen. Du kannst deine Einwilligung jederzeit mit Wirkung für die
+        Zukunft widerrufen. Wenn du das Formular nicht nutzen möchtest, schreib mir einfach direkt per E-Mail oder ruf an.
+      </p>
+      <p>
+        Weitere Informationen findest du in der{" "}
+        <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" className="text-sage-800 underline">
+          Datenschutzerklärung von Web3Forms
+        </a>
+        .
+      </p>
+      <p>
+        Das Feedbackformular stellt deine Eingaben nur in deinem Browser zu einer E-Mail zusammen und öffnet dein eigenes
+        E-Mail-Programm. Sie erreichen mich erst, wenn du diese E-Mail selbst abschickst.
       </p>
     </>
   );

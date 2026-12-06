@@ -1,6 +1,7 @@
 import { CheckCircle2, Info } from "lucide-react";
 import Link from "next/link";
 import { buttonClasses, Button } from "@/components/ui/Button";
+import { delivery } from "@/config/hosting";
 import { toMailtoUrl, type EmailDraft } from "@/lib/mail";
 import { sendErrorText, type SendResult } from "@/lib/send";
 
@@ -10,8 +11,10 @@ export function DirectSendNotice() {
     <div className="flex gap-3 rounded-2xl bg-sage-50 p-4 text-sm leading-relaxed text-sage-900">
       <Info className="mt-0.5 size-4 shrink-0 text-sage-700" aria-hidden />
       <p>
-        Deine Nachricht geht direkt per E-Mail an mich, so wie du sie hier siehst. Auf der Website wird sie nicht
-        gespeichert. Mehr dazu in der{" "}
+        {delivery === "web3forms"
+          ? "Deine Nachricht geht über den Formulardienst Web3Forms per E-Mail an mich, so wie du sie hier siehst. Auf dieser Website wird sie nicht gespeichert."
+          : "Deine Nachricht geht direkt per E-Mail an mich, so wie du sie hier siehst. Auf der Website wird sie nicht gespeichert."}{" "}
+        Mehr dazu in der{" "}
         <Link href="/datenschutz" className="underline underline-offset-2">
           Datenschutzerklärung
         </Link>

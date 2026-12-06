@@ -126,7 +126,7 @@ function smtp_send(array $c, string $replyTo, string $subject, string $body): ?s
 
     $message = implode("\r\n", [
         'Date: ' . date(DATE_RFC2822),
-        "From: Steffis Rat Website <{$c['from']}>",
+        "From: Steffisrat Website <{$c['from']}>",
         "To: <{$c['to']}>",
         "Reply-To: <$replyTo>",
         // Mehrere encoded-words, damit keine Kopfzeile zu lang wird

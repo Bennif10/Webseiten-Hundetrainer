@@ -1,9 +1,9 @@
 "use client";
 
 import { CheckCircle2, Copy, Send } from "lucide-react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { ConsentText } from "@/components/forms/ConsentText";
 import { ConsentCheckbox, InputField, TextareaField } from "@/components/forms/Field";
 import { DirectSendNotice, Honeypot, SendError, SendSuccess } from "@/components/forms/DirectSend";
 import { MailtoNotice } from "@/components/forms/MailtoNotice";
@@ -340,12 +340,7 @@ function InquiryForm({ onSent }: { onSent: () => void }) {
               }}
               error={errors.consent}
             >
-              Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere
-              Informationen in der{" "}
-              <Link href="/datenschutz" className="text-sage-800 underline underline-offset-2 hover:text-sage-900">
-                Datenschutzerklärung
-              </Link>
-              .
+              <ConsentText />
             </ConsentCheckbox>
           </div>
         </Step>

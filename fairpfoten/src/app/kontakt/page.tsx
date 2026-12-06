@@ -12,7 +12,7 @@ import { toTelHref } from "@/lib/phone";
 export const metadata = pageMetadata({
   title: "Kontakt",
   description:
-    "Kontakt zu Steffis Rat Hundetraining: Schreib mir eine Nachricht oder frage direkt einen Termin für dich und deinen Hund an.",
+    "Kontakt zu Steffisrat Hundetraining: Schreib mir eine Nachricht oder frage direkt einen Termin für dich und deinen Hund an.",
   path: "/kontakt",
 });
 
