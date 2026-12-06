@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Häufige Fragen",
   description:
-    "Antworten auf häufige Fragen rund um das Hundetraining bei Fairpfoten: Erstgespräch, Ablauf, Trainingsort und Terminabsagen.",
+    "Antworten auf häufige Fragen rund um das Hundetraining bei Steffis Rat: Erstgespräch, Ablauf, Trainingsort und Terminabsagen.",
   path: "/faq",
 });
 

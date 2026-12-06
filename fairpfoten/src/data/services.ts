@@ -16,6 +16,20 @@ import type { TrainingService } from "@/types";
  */
 const allServices: TrainingService[] = [
   {
+    id: "gassi-service",
+    title: "Gassi-Service mit Hundeverstand",
+    summary:
+      "Wenn du im Alltag gerade viel um die Ohren hast oder deinem Hund einfach mal einen Spaziergang in einer Hundegruppe ermöglichen möchtest: Ich nehme deinen Hund mit auf einen schönen Spaziergang, einzeln oder in der Hundegruppe. Dabei ist es mir wichtig, liebevoll und fair mit Blick auf den einzelnen Hund spazieren zu gehen. Auch mehrere Hunde sind möglich. Weitere Infos auf Anfrage.",
+    audience: "Für alle Hunde – auch wenn ihr nicht bei mir trainiert.",
+    price: "25 € pro Stunde · + 5 € je weiterem Hund aus demselben Haushalt",
+    sortPrice: 25,
+    inquiryQuestions: [
+      { id: "gassi-hunde", label: "Wie viele Hunde?", placeholder: "z. B. 1" },
+      { id: "gassi-art", label: "Einzeln oder in der Hundegruppe?", placeholder: "einzeln / Gruppe / egal" },
+    ],
+    isPlaceholder: false,
+  },
+  {
     id: "telefonberatung",
     title: "Telefonberatung",
     summary: "Beratung am Telefon zu deinen Fragen rund um deinen Hund.",

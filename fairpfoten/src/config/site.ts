@@ -20,14 +20,14 @@ const address: PostalAddress = {
  * Alle mit placeholder(…) markierten Werte müssen vor dem Livegang ersetzt werden.
  */
 export const siteConfig = {
-  name: "Fairpfoten",
+  name: "Steffis Rat",
   subtitle: "Hundetraining",
   /** Claim aus dem Referenzplakat. */
   tagline: "mit Herz und Haltung.",
   /** Kernbotschaft aus dem Referenzplakat. */
-  claim: "Fair. Klar. Individuell.",
+  claim: "Individuell. Fair. Klar. Mit Herz.",
   description:
-    "Fairpfoten Hundetraining in Ebersbach und Umgebung – mit Herz und Haltung. Training nach der Hundeteamschule Anita Balser: fair, klar und individuell für jedes Mensch-Hund-Team.",
+    "Steffis Rat Hundetraining in Ebersbach und Umgebung – mit Herz und Haltung. Training nach der Hundeteamschule Anita Balser: fair, klar und individuell für jedes Mensch-Hund-Team.",
   /** Wird für Sitemap, Open Graph und kanonische URLs verwendet. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.steffisrat-hundetraining.de",
   locale: "de_DE",

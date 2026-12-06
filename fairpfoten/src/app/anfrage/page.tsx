@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Training anfragen",
   description:
-    "Training bei Fairpfoten Hundetraining unverbindlich anfragen: Angebot wählen, angeben, wann du Zeit hast – und du bekommst einen persönlichen Terminvorschlag.",
+    "Training bei Steffis Rat Hundetraining unverbindlich anfragen: Angebot wählen, angeben, wann du Zeit hast – und du bekommst einen persönlichen Terminvorschlag.",
   path: "/anfrage",
 });
 

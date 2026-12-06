@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Impressum",
-  description: "Impressum von Fairpfoten Hundetraining – Stefanie Rathmer.",
+  description: "Impressum von Steffis Rat Hundetraining – Stefanie Rathmer.",
   path: "/impressum",
 });
 
@@ -17,7 +17,7 @@ export default function ImprintPage() {
       <p>
         {trainer.name}
         <br />
-        Fairpfoten Hundetraining
+        {siteConfig.name} {siteConfig.subtitle}
         <br />
         {address.street}
         <br />

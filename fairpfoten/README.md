@@ -1,4 +1,4 @@
-# Fairpfoten – Website
+# Steffis Rat Hundetraining – Website (Ordner `fairpfoten/`)
 
 Website für **Fairpfoten Hundetraining – mit Herz und Haltung.**
 Moderner, ruhiger Auftritt als Personal Brand mit Anfrageformular, das eine fertige E-Mail vorbereitet.

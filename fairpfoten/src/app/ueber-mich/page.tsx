@@ -19,16 +19,16 @@ export const metadata = pageMetadata({
 
 const principles = [
   {
+    title: "Individuell",
+    text: "Beschäftigung entsprechend Persönlichkeit und Fähigkeiten – mit Respekt vor den individuellen Bedürfnissen und Grenzen jedes Hundes.",
+  },
+  {
     title: "Fair",
     text: "Faire Führung und verständliche Kommunikation – der Hund soll verstehen können, was von ihm erwartet wird.",
   },
   {
     title: "Klar",
     text: "Klare und verlässliche Grenzen geben Sicherheit. Gleichzeitig bekommt der Hund Freiräume und größtmögliche Selbstständigkeit.",
-  },
-  {
-    title: "Individuell",
-    text: "Beschäftigung entsprechend Persönlichkeit und Fähigkeiten – mit Respekt vor den individuellen Bedürfnissen und Grenzen jedes Hundes.",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
           <SectionHeading
             id="philosophy-title"
             eyebrow="Philosophie"
-            title="Fair. Klar. Individuell."
+            title={siteConfig.claim}
             intro="Ein Hund braucht mehr als Erziehung. Im Mittelpunkt stehen seine Bedürfnisse – und ein Mensch, der sie erkennt."
           />
           <ol className="mt-12 grid gap-5 md:grid-cols-3">

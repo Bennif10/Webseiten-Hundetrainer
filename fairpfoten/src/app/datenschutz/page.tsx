@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Datenschutzerklärung",
-  description: "Datenschutzerklärung von Fairpfoten Hundetraining.",
+  description: "Datenschutzerklärung von Steffis Rat Hundetraining.",
   path: "/datenschutz",
 });
 

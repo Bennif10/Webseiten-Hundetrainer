@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Trainingsangebote",
   description:
-    "Telefonberatung, Walk & Talk, Lernkontrolle, Gruppen- und Einzelintensivtag, Welpenpaket und Seminare: die Trainingsangebote von Fairpfoten Hundetraining in Ebersbach und Umgebung – mit Preisen.",
+    "Gassi-Service, Telefonberatung, Walk & Talk, Lernkontrolle, Gruppen- und Einzelintensivtag, Welpenpaket und Seminare: die Angebote von Steffis Rat Hundetraining in Ebersbach und Umgebung – mit Preisen.",
   path: "/trainingsangebote",
 });
 
