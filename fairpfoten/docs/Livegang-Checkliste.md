@@ -1,4 +1,4 @@
-# Livegang-Checkliste: www.fairpfoten.online über GitHub Pages
+# Livegang-Checkliste: www.steffisrat-hundetraining.de über GitHub Pages
 
 Alles im Code ist erledigt (statischer Export, Domain-Datei, automatisches Deployment,
 Impressum, Datenschutzerklärung). Diese Schritte musst du selbst erledigen – in dieser Reihenfolge.
@@ -25,7 +25,7 @@ Impressum, Datenschutzerklärung). Diese Schritte musst du selbst erledigen – 
 ## 2. Domain bestätigen (Schutz vor Missbrauch, 5 Minuten + Wartezeit)
 
 1. Öffne https://github.com/settings/pages (deine **Konto**-Einstellungen, nicht das Repository).
-2. **Add a domain** → `fairpfoten.online` eingeben.
+2. **Add a domain** → `steffisrat-hundetraining.de` eingeben.
 3. GitHub zeigt dir einen **TXT-Eintrag** (Name beginnt mit `_github-pages-challenge-bennif10`).
    Diesen beim Domain-Anbieter anlegen (siehe Schritt 3) und danach bei GitHub auf **Verify** klicken.
 
@@ -55,15 +55,15 @@ Wichtig:
 
 1. Zurück zu https://github.com/Bennif10/Webseiten-Hundetrainer/settings/pages
 2. Unter **Custom domain** steht nach dem ersten erfolgreichen Deployment bereits
-   `www.fairpfoten.online` (kommt aus der Datei `fairpfoten/public/CNAME`). Falls nicht: eintragen → **Save**.
+   `www.steffisrat-hundetraining.de` (kommt aus der Datei `fairpfoten/public/CNAME`). Falls nicht: eintragen → **Save**.
 3. Warten, bis der **DNS check successful** ist.
 4. Haken bei **Enforce HTTPS** setzen. (Ist der Haken ausgegraut: GitHub erstellt das Zertifikat noch –
    etwas später nochmal schauen.)
 
 ## 5. Testen
 
-- https://www.fairpfoten.online öffnet die Seite mit Schloss-Symbol.
-- https://fairpfoten.online (ohne www) leitet auf die www-Adresse weiter.
+- https://www.steffisrat-hundetraining.de öffnet die Seite mit Schloss-Symbol.
+- https://steffisrat-hundetraining.de (ohne www) leitet auf die www-Adresse weiter.
 - Alle Menüpunkte, Impressum und Datenschutz durchklicken.
 - Auf dem Handy eine Anfrage bis zum E-Mail-Programm durchspielen.
 
@@ -83,7 +83,7 @@ Wichtig:
 ## 7. Danach
 
 - [ ] Seite bei der **Google Search Console** anmelden und die Sitemap
-      `https://www.fairpfoten.online/sitemap.xml` einreichen.
+      `https://www.steffisrat-hundetraining.de/sitemap.xml` einreichen.
 - [ ] Optional: **Google-Unternehmensprofil** für Ebersbach an der Fils anlegen und auf die Website verlinken.
 - [ ] Offene Inhalte aus der README nachziehen (Social Media, Startseitenfoto in hoher Auflösung, Logo,
       Kundenstimmen).

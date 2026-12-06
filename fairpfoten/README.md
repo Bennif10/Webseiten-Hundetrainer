@@ -54,7 +54,7 @@ Danach im Browser <http://localhost:3000> öffnen.
 | `NEXT_PUBLIC_SITE_URL`      | Öffentliche Domain (Sitemap, Open Graph, kanonische Links)            |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Empfängeradresse für Trainings- und Kontaktanfragen                      |
 
-Ohne `.env.local` gelten `https://www.fairpfoten.online` und `steffi@hundeteamschule.de` (siehe `src/config/site.ts`).
+Ohne `.env.local` gelten `https://www.steffisrat-hundetraining.de` und `steffi@hundeteamschule.de` (siehe `src/config/site.ts`).
 
 ---
 
@@ -217,7 +217,7 @@ Kategorien (Fachliches Know-how, Fortschritt meines Hundes, Betreuung & Miteinan
 Kommentar und der Frage, ob das Feedback veröffentlicht werden darf. Beim Absenden entsteht eine fertige
 E-Mail an die Trainerin (wie beim Anfrageformular).
 
-- **Link verteilen:** `https://www.fairpfoten.online/feedback/` nach dem Training per Messenger, E-Mail
+- **Link verteilen:** `https://www.steffisrat-hundetraining.de/feedback/` nach dem Training per Messenger, E-Mail
   oder als QR-Code. Die Seite ist bewusst nicht im Hauptmenü (nur im Footer) und für Suchmaschinen gesperrt.
 - **Veröffentlichen:** Nur Feedback mit „Ja …“ in `src/data/testimonials.ts` eintragen (Regeln und
   Format stehen oben in der Datei): vollständiger Kommentar in `comment`, optional ein wörtlicher
@@ -259,12 +259,12 @@ Logo: Die Zeichnung von Elli und Milla (`public/images/logo.jpg`) erscheint rund
 ## Veröffentlichung (GitHub Pages)
 
 Die Website wird als **statische Seite** exportiert (`output: "export"` in `next.config.ts`) und über
-**GitHub Pages** unter **https://www.fairpfoten.online** veröffentlicht.
+**GitHub Pages** unter **https://www.steffisrat-hundetraining.de** veröffentlicht.
 
 - **Automatisch:** Jeder Push auf `main`, der etwas in `fairpfoten/` ändert, startet den Workflow
   `.github/workflows/deploy-fairpfoten.yml` (ESLint → Build → Veröffentlichung). Fortschritt und Fehler
   siehst du im Repository unter **Actions**. Manuell starten: Actions → „Deploy Fairpfoten“ → „Run workflow“.
-- **Domain:** `public/CNAME` enthält `www.fairpfoten.online`. `public/.nojekyll` verhindert, dass GitHub
+- **Domain:** `public/CNAME` enthält `www.steffisrat-hundetraining.de`. `public/.nojekyll` verhindert, dass GitHub
   den Ordner `_next/` ignoriert.
 - **Einschränkungen des statischen Exports:** keine serverseitige Bildoptimierung (Bilder vorab
   verkleinern, ca. 1600–2400 px lange Kante), keine eigenen HTTP-Header, keine API-Routen. Für einen
@@ -283,7 +283,7 @@ Die Website wird als **statische Seite** exportiert (`output: "export"` in `next
 | A     | `@`         | `185.199.110.153`       |
 | A     | `@`         | `185.199.111.153`       |
 
-Die A-Einträge sorgen dafür, dass auch `fairpfoten.online` (ohne www) auf die Seite weiterleitet.
+Die A-Einträge sorgen dafür, dass auch `steffisrat-hundetraining.de` (ohne www) auf die Seite weiterleitet.
 
 ---
 

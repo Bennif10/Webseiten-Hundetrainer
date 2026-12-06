@@ -7,7 +7,7 @@ const result = spawnSync("npx", ["next", "build"], {
   shell: true,
   env: {
     ...process.env,
-    NEXT_PUBLIC_SITE_URL: "https://www.fairpfoten.online",
+    NEXT_PUBLIC_SITE_URL: "https://www.steffisrat-hundetraining.de",
     NEXT_PUBLIC_FORM_ENDPOINT: "/api/anfrage.php",
     NEXT_TELEMETRY_DISABLED: "1",
   },

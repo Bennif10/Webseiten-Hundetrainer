@@ -1,5 +1,5 @@
 # Baut die Fairpfoten-Website (Ordner fairpfoten/) als statische Seite
-# und veröffentlicht sie über GitHub Pages unter https://www.fairpfoten.online
+# und veröffentlicht sie über GitHub Pages unter https://www.steffisrat-hundetraining.de
 #
 # Läuft automatisch bei jedem Push auf main, der Dateien in fairpfoten/ ändert,
 # und lässt sich unter „Actions“ auch manuell starten.
@@ -52,7 +52,7 @@ jobs:
       - name: Statische Seite bauen
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://www.fairpfoten.online
+          NEXT_PUBLIC_SITE_URL: https://www.steffisrat-hundetraining.de
           NEXT_TELEMETRY_DISABLED: "1"
 
       - uses: actions/upload-pages-artifact@v3

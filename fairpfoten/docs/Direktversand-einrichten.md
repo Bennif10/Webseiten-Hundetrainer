@@ -5,13 +5,13 @@ Passwörter nie in Git, Chat oder E-Mail – nur direkt beim Hoster eintragen.
 
 ## 1. Webspace buchen
 - [ ] Apache mit **PHP 8.1 oder neuer** (Erweiterungen `mbstring`, `openssl`), Server in Deutschland
-- [ ] SSL-Zertifikat für `www.fairpfoten.online` und `fairpfoten.online`
+- [ ] SSL-Zertifikat für `www.steffisrat-hundetraining.de` und `steffisrat-hundetraining.de`
 - [ ] Postfach, SMTP über SSL/TLS auf Port 465, ausgehende Verbindungen aus PHP erlaubt
 - [ ] **Auftragsverarbeitungsvertrag** abschließen
 - [ ] Vertragspartner klären: verantwortlich für die Website ist Stefanie Rathmer
 
 ## 2. Postfach
-- [ ] `anfrage@fairpfoten.online` anlegen, dafür bei INWX die MX-, SPF- und DKIM-Einträge des Hosters setzen
+- [ ] `anfrage@steffisrat-hundetraining.de` anlegen, dafür bei INWX die MX-, SPF- und DKIM-Einträge des Hosters setzen
 - [ ] Steffi bestätigt `steffi@hundeteamschule.de` als Empfänger
 - [ ] Im Postfach keine „Gesendet“-Kopien aufbewahren
 
@@ -25,11 +25,11 @@ Passwörter nie in Git, Chat oder E-Mail – nur direkt beim Hoster eintragen.
 - [ ] `npm run build:webspace`, dann den Inhalt von `out/` **inklusive `.htaccess`** per SFTP hochladen
 
 ## 5. Testen, bevor die Domain umzieht
-Das Skript nimmt nur Anfragen von `https://www.fairpfoten.online` an, und `.htaccess` leitet dorthin weiter.
+Das Skript nimmt nur Anfragen von `https://www.steffisrat-hundetraining.de` an, und `.htaccess` leitet dorthin weiter.
 Vor dem Umzug deshalb auf dem eigenen PC per `hosts`-Datei auf den neuen Server zeigen und prüfen:
 - [ ] Alle Seiten, 404-Seite, Bilder
 - [ ] Anfrage und Kontakt kommen bei Steffi an (auch Spam-Ordner), „Antworten“ geht an den Anfragenden
-- [ ] `https://www.fairpfoten.online/mail-config.php` ist nicht erreichbar
+- [ ] `https://www.steffisrat-hundetraining.de/mail-config.php` ist nicht erreichbar
 
 ## 6. Domain umstellen (INWX)
 - [ ] A-/AAAA-Einträge und `www` auf den Webspace zeigen lassen
