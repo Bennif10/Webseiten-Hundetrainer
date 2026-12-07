@@ -1,7 +1,7 @@
-import { ArrowRight, CalendarHeart } from "lucide-react";
+import { ArrowRight, CalendarHeart, Check } from "lucide-react";
 import Image from "next/image";
 import heroImage from "../../../public/images/trainerin-mit-hund.jpg";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
 import { heroIntro } from "@/data/story";
@@ -32,7 +32,7 @@ export function Hero() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink href="/trainingsangebote" size="lg">
               Training entdecken
               <ArrowRight className="size-4" aria-hidden />
@@ -41,6 +41,13 @@ export function Hero() {
               <CalendarHeart className="size-4" aria-hidden />
               Termin anfragen
             </ButtonLink>
+            {/* Reine Anzeige im Button-Design (nicht klickbar) */}
+            <span
+              className={buttonClasses("secondary", "lg", "pointer-events-none whitespace-nowrap")}
+            >
+              <Check className="size-4" aria-hidden />
+              Geprüft nach §11 TSchG
+            </span>
           </div>
         </div>
 
