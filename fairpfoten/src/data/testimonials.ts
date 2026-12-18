@@ -66,4 +66,11 @@ export const testimonials: Testimonial[] = [
     comment:
       "Steffi hat super zugehört und unsere Probleme verstanden. Sie hat nicht einfach ein Programm abgespult, sondern sich auf unsere Probleme voll eingelassen und Hilfestellungen angeboten. Wir sind durch nur eine Beratung bis jetzt schon so viel vorwärtsgekommen. Man fühlt sich wohl, wird ernst genommen und bekommt kompetente Hilfe angeboten.",
   },
+  {
+    author: "Linda mit Smartie",
+    date: "2026-12",
+    ratings: { knowhow: 5, progress: 5, care: 5 },
+    comment:
+      "Steffi ist unheimlich wertschätzend und bringt mir bei, meiner Hündin Grenzen zu setzen ohne sie klein zu machen, sodass mein Hundeschulmuffel wieder Spaß an Gruppenstunden hat.",
+  },
 ];
