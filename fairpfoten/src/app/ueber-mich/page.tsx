@@ -5,6 +5,7 @@ import { ContactCta } from "@/components/sections/ContactCta";
 import { NeedTags } from "@/components/sections/NeedsGrid";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
+import { FlipCard } from "@/components/ui/FlipCard";
 import { Leash } from "@/components/ui/Leash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
@@ -94,9 +95,8 @@ export default function AboutPage() {
           />
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p) => (
-              <li key={p.title} className="reveal rounded-4xl border border-sage-900/6 bg-cream-100 p-7">
-                <h3 className="text-3xl">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-ink-muted">{p.text}</p>
+              <li key={p.title} className="reveal">
+                <FlipCard title={p.title} text={p.text} />
               </li>
             ))}
           </ul>
