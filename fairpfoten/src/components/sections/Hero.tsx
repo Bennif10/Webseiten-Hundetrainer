@@ -25,7 +25,7 @@ export function Hero() {
           </div>
 
           {/* Die Leine fällt aus Steffis Hand und läuft unten aus dem Bild heraus. */}
-          <div className="flex flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="flex flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-10">
             <div className="relative">
               <Image
                 src={heroImage}
@@ -33,7 +33,7 @@ export function Hero() {
                 priority
                 placeholder="blur"
                 sizes="(min-width: 1280px) 33rem, (min-width: 1024px) 42vw, 100vw"
-                className="aspect-[3/4] w-full object-cover"
+                className="photo-frame aspect-[3/4] w-full object-cover"
               />
               <Leash
                 d="M58.6 58.4 C61 64 63.5 66 63 74 C62.5 82 60 88 60 100"
@@ -55,25 +55,28 @@ export function Hero() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:gap-4">
-              <ButtonLink href="/trainingsangebote" variant="secondary" size="lg">
-                Training entdecken
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/anfrage" size="lg">
-                <CalendarHeart className="size-4" aria-hidden />
-                Termin anfragen
-              </ButtonLink>
+            {/* Die Erlaubnis ist immer so breit wie die Buttons darüber. */}
+            <div className="mt-8 sm:w-fit">
+              <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
+                <ButtonLink href="/trainingsangebote" variant="secondary" size="lg">
+                  Training entdecken
+                  <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+                <ButtonLink href="/anfrage" size="lg">
+                  <CalendarHeart className="size-4" aria-hidden />
+                  Termin anfragen
+                </ButtonLink>
+              </div>
+              <p className="mt-6 flex items-center justify-center gap-3 rounded-md bg-bark-300 px-3 py-2.5 text-lg font-extrabold whitespace-nowrap sm:text-xl tracking-tight text-sage-900">
+                <span
+                  aria-hidden
+                  className="grid size-8 shrink-0 place-items-center rounded-full bg-bark-500 text-cream-50"
+                >
+                  <Check className="size-5" strokeWidth={3.5} />
+                </span>
+                Erlaubnis nach §&nbsp;11 TierSchG
+              </p>
             </div>
-            <p className="mt-6 inline-flex items-center gap-3 rounded-md bg-bark-300 py-2.5 pr-5 pl-3 text-lg font-extrabold whitespace-nowrap sm:text-xl tracking-tight text-sage-900">
-              <span
-                aria-hidden
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-bark-500 text-cream-50"
-              >
-                <Check className="size-5" strokeWidth={3.5} />
-              </span>
-              Erlaubnis nach §&nbsp;11 TierSchG
-            </p>
           </div>
         </div>
       </Container>

@@ -60,7 +60,7 @@ export default function AboutPage() {
               alt="Stefanie Rathmer steht lachend auf einer Sommerwiese, neben ihr sitzen ihre Border Collies Elli und Milla"
               placeholder="blur"
               sizes="(min-width: 768px) 26rem, 90vw"
-              className="aspect-[3/4] w-full object-cover"
+              className="photo-frame aspect-[3/4] w-full object-cover"
             />
           </div>
           <div>
@@ -159,9 +159,9 @@ export default function AboutPage() {
             title="Elli & Milla"
             intro="Meine Border Collies – und meine wichtigsten Lehrmeisterinnen."
           />
-          <ul className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
+          <ul className="mx-auto mt-14 grid max-w-4xl gap-12 sm:grid-cols-2">
             {dogs.map((dog) => (
-              <li key={dog.name} className="reveal group overflow-hidden rounded-4xl bg-cream-50 shadow-soft">
+              <li key={dog.name} className="reveal group photo-frame overflow-hidden bg-white">
                 {dog.image ? (
                   <Image
                     src={dog.image}

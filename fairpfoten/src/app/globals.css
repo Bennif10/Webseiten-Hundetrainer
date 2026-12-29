@@ -173,6 +173,16 @@
     transform-origin: 50% 120%;
   }
 
+  /* Fotorahmen wie ein Abzug: weißer Rand, dunkle Linie, versetzter Schatten wie bei den Buttons.
+     Nur Schatten, damit die Leine weiter genau an der Hand ansetzt. */
+  .photo-frame {
+    border-radius: 0.25rem;
+    box-shadow:
+      0 0 0 8px #fff,
+      0 0 0 10px var(--color-sage-900),
+      5px 5px 0 10px var(--color-sage-900);
+  }
+
   /*
    * From Uiverse.io by augustin_4687 - https://uiverse.io/augustin_4687/modern-husky-6
    * MIT License, Copyright (c) augustin_4687 (Augustin Hiebel)
