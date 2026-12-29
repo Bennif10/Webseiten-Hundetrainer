@@ -34,8 +34,8 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-sage-900/5 bg-cream-100/85 backdrop-blur-md supports-[backdrop-filter]:bg-cream-100/70">
-        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-sage-900/5 bg-cream-100">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Logo />
 
           <nav aria-label="Hauptnavigation" className="hidden lg:block">
@@ -50,7 +50,7 @@ export function Header() {
                       className={cn(
                         "relative rounded-full px-3.5 py-2 text-[0.95rem] transition-colors duration-200",
                         active ? "text-sage-900" : "text-ink-muted hover:text-sage-800",
-                        "after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-px after:origin-left after:bg-sage-700 after:transition-transform after:duration-300",
+                        "after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-[3px] after:origin-left after:bg-bark-500 after:transition-transform after:duration-300",
                         active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
                       )}
                     >
@@ -101,8 +101,8 @@ export function Header() {
                     onClick={close}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex min-h-14 items-center font-serif text-2xl transition-colors",
-                      active ? "text-sage-700 italic" : "text-sage-900 hover:text-sage-700",
+                      "flex min-h-14 items-center text-2xl font-bold transition-colors",
+                      active ? "text-bark-600" : "text-sage-900 hover:text-sage-700",
                     )}
                   >
                     {item.label}

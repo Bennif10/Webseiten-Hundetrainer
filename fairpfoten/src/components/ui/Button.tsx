@@ -1,54 +1,97 @@
+/*
+ * From Uiverse.io by augustin_4687 - https://uiverse.io/augustin_4687/modern-husky-6
+ * MIT License, Copyright (c) augustin_4687 (Augustin Hiebel)
+ */
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "inverse-outline";
-type Size = "md" | "lg";
+/** primary = Senfgelb (Termin anfragen, Absenden) · secondary = Grau (Seitennavigation, Nebenaktionen) */
+type Variant = "primary" | "secondary";
+type Size = "md" | "lg" | "icon";
 
-const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-50 min-h-11";
-
-const variants: Record<Variant, string> = {
-  primary:
-    "bg-sage-700 text-cream-50 shadow-soft hover:bg-sage-800 hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0",
-  secondary:
-    "border border-sage-700/30 bg-cream-50/70 text-sage-800 backdrop-blur hover:border-sage-700 hover:bg-cream-50 hover:-translate-y-0.5 active:translate-y-0",
-  ghost: "text-sage-800 underline-offset-4 hover:text-sage-900 hover:underline",
-  /** Für dunkle Hintergründe */
-  inverse: "bg-cream-50 text-sage-800 shadow-soft hover:bg-white hover:-translate-y-0.5 active:translate-y-0",
-  "inverse-outline":
-    "border border-cream-50/40 text-cream-50 hover:border-cream-50 hover:bg-cream-50/10 hover:-translate-y-0.5 active:translate-y-0",
-};
-
-const sizes: Record<Size, string> = {
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
-};
-
-export function buttonClasses(variant: Variant = "primary", size: Size = "md", className?: string) {
-  return cn(base, variants[variant], variant !== "ghost" && sizes[size], className);
-}
-
-interface ButtonLinkProps extends Omit<ComponentProps<typeof Link>, "className"> {
+interface StyleProps {
   variant?: Variant;
   size?: Size;
   className?: string;
-  children: ReactNode;
 }
 
-export function ButtonLink({ variant, size, className, children, ...props }: ButtonLinkProps) {
+/** Die Stile stehen als `.dot-button` in globals.css. */
+function buttonClasses({ variant = "primary", size = "md", className }: StyleProps) {
+  return cn(
+    "dot-button",
+    variant === "secondary" && "dot-button--grey",
+    size === "lg" && "dot-button--lg",
+    size === "icon" && "dot-button--icon",
+    className,
+  );
+}
+
+function Face({ children }: { children: ReactNode }) {
   return (
-    <Link className={buttonClasses(variant, size, className)} {...props}>
-      {children}
+    <span className="dot-button__face">
+      <span className="dot-button__label">{children}</span>
+    </span>
+  );
+}
+
+/** Link innerhalb der Website */
+export function ButtonLink({
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof Link>, "className"> & StyleProps) {
+  return (
+    <Link className={buttonClasses({ variant, size, className })} {...props}>
+      <Face>{children}</Face>
     </Link>
   );
 }
 
-interface ButtonProps extends ComponentProps<"button"> {
-  variant?: Variant;
-  size?: Size;
+/** Link nach außen, z. B. mailto: */
+export function ButtonAnchor({ variant, size, className, children, ...props }: ComponentProps<"a"> & StyleProps) {
+  return (
+    <a className={buttonClasses({ variant, size, className })} {...props}>
+      <Face>{children}</Face>
+    </a>
+  );
 }
 
-export function Button({ variant, size, className, type = "button", ...props }: ButtonProps) {
-  return <button type={type} className={buttonClasses(variant, size, className)} {...props} />;
+/** Aufklapp-Knopf für <details> */
+export function ButtonSummary({
+  variant,
+  size,
+  className,
+  children,
+  ...props
+}: ComponentProps<"summary"> & StyleProps) {
+  return (
+    <summary
+      className={buttonClasses({
+        variant,
+        size,
+        className: cn("list-none [&::-webkit-details-marker]:hidden", className),
+      })}
+      {...props}
+    >
+      <Face>{children}</Face>
+    </summary>
+  );
+}
+
+export function Button({
+  variant,
+  size,
+  className,
+  children,
+  type = "button",
+  ...props
+}: ComponentProps<"button"> & StyleProps) {
+  return (
+    <button type={type} className={buttonClasses({ variant, size, className })} {...props}>
+      <Face>{children}</Face>
+    </button>
+  );
 }

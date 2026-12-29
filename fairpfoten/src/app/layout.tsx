@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Literata, Schibsted_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
@@ -8,12 +8,11 @@ import "./globals.css";
 
 // next/font lädt die Schriften beim Build herunter und liefert sie selbst aus –
 // es entstehen keine Anfragen an Google-Server (DSGVO-freundlich).
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const cormorant = Cormorant_Garamond({
+const grotesk = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const literata = Literata({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-literata",
   display: "swap",
 });
 
@@ -43,12 +42,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf6ee",
+  themeColor: "#f5f5f0",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang="de" className={`${grotesk.variable} ${literata.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#inhalt"

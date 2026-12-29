@@ -1,7 +1,7 @@
 import { CalendarHeart, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Text } from "@/components/ui/Placeholder";
 import { siteConfig } from "@/config/site";
@@ -82,26 +82,21 @@ export default function ContactPage() {
                 <ul className="mt-3 flex flex-wrap gap-3">
                   {social.map((s) => (
                     <li key={s.href}>
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="rounded-full border border-sage-700/20 px-4 py-2 text-sm text-sage-800 hover:border-sage-700"
-                      >
+                      <ButtonAnchor variant="secondary" href={s.href} target="_blank" rel="noopener noreferrer">
                         {s.label}
-                      </a>
+                      </ButtonAnchor>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
 
-            <div className="rounded-4xl bg-sage-700 p-7 text-cream-50">
+            <div className="rounded-4xl bg-sage-900 p-7 text-cream-50">
               <h3 className="text-2xl text-cream-50">Lieber direkt ein Training anfragen?</h3>
               <p className="mt-2 text-sm leading-relaxed text-sage-100">
-                Wähle ein Angebot, gib an, wann du Zeit hast – und schick mir eine fertige Anfrage.
+                Wähle ein Angebot, gib an, wann du Zeit hast – und schick mir deine Anfrage.
               </p>
-              <ButtonLink href="/anfrage" variant="inverse" className="mt-5">
+              <ButtonLink href="/anfrage" className="mt-5">
                 <CalendarHeart className="size-4" aria-hidden />
                 Zur Anfrage
               </ButtonLink>

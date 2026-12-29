@@ -65,7 +65,7 @@ const allServices: TrainingService[] = [
     id: "gruppenintensivtag",
     title: "Gruppenintensivtag (GINT)",
     summary:
-      "Der Intensivtag in der kleinen Gruppe: Ihr startet gemeinsam mit anderen Teams in die Arbeit nach HTS.",
+      "Der Intensivtag in der kleinen Gruppe: Ihr startet gemeinsam mit anderen Teams in die Arbeit nach der Hundeteamschule Anita Balser (HTS).",
     audience: "Ab 2 Mensch-Hund-Teams, die die Arbeit nach HTS noch nicht kennen.",
     duration: "4 Stunden",
     price: "bei 3 Teams 165 € · bei 2 Teams 195 €",
@@ -78,7 +78,7 @@ const allServices: TrainingService[] = [
     id: "intensivtag",
     title: "Einzelintensivtag (INT)",
     summary:
-      "Der Einstieg in die Arbeit nach der Hundeteamschule Anita Balser: ein Tag für neue Perspektiven und echte Veränderung – einer, der oft mehr bewegt als Monate von „Training“.",
+      "Der Einstieg in die Arbeit nach der Hundeteamschule Anita Balser (HTS): ein Tag für neue Perspektiven und echte Veränderung – einer, der oft mehr bewegt als Monate von „Training“.",
     audience: "Für Mensch-Hund-Teams, die die Arbeit nach HTS noch nicht kennen.",
     duration: "3 Stunden",
     price: "250 €",

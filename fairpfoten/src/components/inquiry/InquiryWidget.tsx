@@ -7,7 +7,7 @@ import { ConsentText } from "@/components/forms/ConsentText";
 import { ConsentCheckbox, InputField, TextareaField } from "@/components/forms/Field";
 import { DirectSendNotice, Honeypot, SendError, SendSuccess } from "@/components/forms/DirectSend";
 import { MailtoNotice } from "@/components/forms/MailtoNotice";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonSummary } from "@/components/ui/Button";
 import { directSend } from "@/config/hosting";
 import { inquiryConfig } from "@/config/inquiry";
 import { siteConfig } from "@/config/site";
@@ -42,7 +42,7 @@ function Step({ number, title, intro, id, children }: { number: number; title: s
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 rounded-4xl border border-sage-900/6 bg-cream-50/60 p-5 sm:p-7">
       <h2 id={`${id}-title`} className="flex items-center gap-3 text-2xl sm:text-[1.7rem]">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sage-700 font-sans text-sm font-semibold text-cream-50">
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bark-300 font-sans text-sm font-bold text-sage-900">
           {number}
         </span>
         {title}
@@ -192,7 +192,7 @@ function InquiryForm({ onSent }: { onSent: () => void }) {
           <EmailPreview draft={sentDraft} />
         </div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button onClick={copyDraft}>
+          <Button variant="secondary" onClick={copyDraft}>
             <Copy className="size-4" aria-hidden />
             {copied ? "Kopiert!" : "Anfrage kopieren"}
           </Button>
@@ -347,10 +347,10 @@ function InquiryForm({ onSent }: { onSent: () => void }) {
 
         {/* Mobil: Vorschau aufklappbar vor dem Absenden */}
         <details className="group lg:hidden">
-          <summary className="cursor-pointer list-none rounded-full border border-sage-700/20 px-5 py-3 text-center text-sm font-medium text-sage-800 [&::-webkit-details-marker]:hidden">
+          <ButtonSummary variant="secondary" size="lg" className="w-full">
             <span className="group-open:hidden">E-Mail-Vorschau anzeigen</span>
             <span className="hidden group-open:inline">E-Mail-Vorschau ausblenden</span>
-          </summary>
+          </ButtonSummary>
           <div className="mt-4">
             <EmailPreview draft={draft} />
           </div>

@@ -7,7 +7,7 @@ import { ConsentCheckbox, InputField, TextareaField } from "@/components/forms/F
 import { MailtoNotice } from "@/components/forms/MailtoNotice";
 import { ChipGroup } from "@/components/inquiry/ChipGroup";
 import { EmailPreview } from "@/components/inquiry/EmailPreview";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonSummary } from "@/components/ui/Button";
 import { feedbackConfig, ratingCategories } from "@/config/feedback";
 import { buildFeedbackEmail, toMailtoUrl, type EmailDraft } from "@/lib/mail";
 import { validateConsent, type FieldErrors } from "@/lib/validation";
@@ -80,7 +80,7 @@ export function FeedbackWidget() {
           <EmailPreview draft={sentDraft} />
         </div>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Button onClick={copyDraft}>
+          <Button variant="secondary" onClick={copyDraft}>
             <Copy className="size-4" aria-hidden />
             {copied ? "Kopiert!" : "Feedback kopieren"}
           </Button>
@@ -179,10 +179,10 @@ export function FeedbackWidget() {
         </section>
 
         <details className="group lg:hidden">
-          <summary className="cursor-pointer list-none rounded-full border border-sage-700/20 px-5 py-3 text-center text-sm font-medium text-sage-800 [&::-webkit-details-marker]:hidden">
+          <ButtonSummary variant="secondary" size="lg" className="w-full">
             <span className="group-open:hidden">E-Mail-Vorschau anzeigen</span>
             <span className="hidden group-open:inline">E-Mail-Vorschau ausblenden</span>
-          </summary>
+          </ButtonSummary>
           <div className="mt-4">
             <EmailPreview draft={draft} />
           </div>

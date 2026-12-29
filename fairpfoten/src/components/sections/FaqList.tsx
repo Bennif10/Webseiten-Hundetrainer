@@ -8,7 +8,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
       {items.map((item) => (
         <details key={item.question} className="group">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
-            <span className="font-serif text-xl leading-snug text-sage-900 sm:text-2xl">{item.question}</span>
+            <span className="text-xl leading-snug font-bold sm:text-2xl">{item.question}</span>
             <span className="grid size-9 shrink-0 place-items-center rounded-full border border-sage-700/20 text-sage-700 transition-transform duration-300 group-open:rotate-45 group-open:bg-sage-700 group-open:text-cream-50">
               <Plus className="size-4" aria-hidden />
             </span>

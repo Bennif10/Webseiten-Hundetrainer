@@ -6,10 +6,12 @@ import { QuoteBand } from "@/components/sections/QuoteBand";
 import { ServicesPreview } from "@/components/sections/ServicesPreview";
 import { StorySection } from "@/components/sections/StorySection";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { Welcome } from "@/components/sections/Welcome";
 
 export default function HomePage() {
   return (
     <>
+      <Welcome />
       <Hero />
       <StorySection />
       <NeedsGrid />
@@ -17,9 +19,7 @@ export default function HomePage() {
       <AboutTeaser />
       <QuoteBand />
       <Testimonials />
-      <div className="pt-20 sm:pt-28">
-        <ContactCta />
-      </div>
+      <ContactCta />
     </>
   );
 }

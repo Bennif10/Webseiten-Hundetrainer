@@ -1,22 +1,25 @@
 import { Container } from "@/components/ui/Container";
+import { Leash } from "@/components/ui/Leash";
 import { siteConfig } from "@/config/site";
 import { guidingQuote } from "@/data/needs";
 
 export function QuoteBand() {
   return (
-    <section className="relative overflow-hidden bg-sage-800 py-20 text-cream-50 sm:py-24">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(255_255_255/0.08),transparent_60%)]" />
-      <Container size="narrow" className="relative text-center">
-        <figure className="reveal">
-          <blockquote className="font-serif text-3xl leading-snug text-balance italic sm:text-[2.6rem]">
-            {guidingQuote.lines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </blockquote>
-          <figcaption className="mt-8 text-sm tracking-[0.3em] text-sage-200 uppercase">{siteConfig.claim}</figcaption>
-        </figure>
+    <section className="overflow-x-clip">
+      <Container>
+        <div className="relative pt-20 lg:pt-32">
+          <Leash d="M90 0 C90 30 97 40 97 60 C97 80 101.8 80 101.8 100" mobile="M103 0 V100" />
+          <figure className="lg:max-w-[84%]">
+            <blockquote className="text-4xl leading-[1.02] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
+              {guidingQuote.lines.map((line, i) => (
+                <span key={line} className={i === 0 ? "block" : "mt-4 block text-bark-600"}>
+                  {line}
+                </span>
+              ))}
+            </blockquote>
+            <figcaption className="mt-8 font-serif text-xl text-ink-muted">{siteConfig.claim}</figcaption>
+          </figure>
+        </div>
       </Container>
     </section>
   );

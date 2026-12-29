@@ -29,16 +29,16 @@ export function Logo({ className, light = false }: { className?: string; light?:
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-serif text-[1.65rem] font-semibold italic tracking-tight",
-            light ? "text-cream-50" : "text-sage-800",
+            "text-[1.6rem] font-extrabold tracking-[-0.04em]",
+            light ? "text-cream-50" : "text-sage-900",
           )}
         >
           {siteConfig.name}
         </span>
         <span
           className={cn(
-            "mt-0.5 text-[0.6rem] font-semibold tracking-[0.32em] uppercase",
-            light ? "text-sage-200" : "text-bark-600",
+            "mt-0.5 text-sm font-medium",
+            light ? "text-sage-200" : "text-ink-muted",
           )}
         >
           {siteConfig.subtitle}

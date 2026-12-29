@@ -6,10 +6,10 @@ export default function NotFound() {
   return (
     <section className="py-28 sm:py-40">
       <Container size="narrow" className="text-center">
-        <p className="font-serif text-7xl text-sage-300 italic">404</p>
+        <p className="text-8xl font-extrabold tracking-tighter text-bark-500">404</p>
         <h1 className="mt-4 text-4xl sm:text-5xl">Hier ist leider niemand</h1>
         <p className="mt-4 text-lg text-ink-muted">Die gesuchte Seite gibt es nicht (mehr).</p>
-        <ButtonLink href="/" className="mt-8">
+        <ButtonLink href="/" variant="secondary" className="mt-8">
           <ArrowLeft className="size-4" aria-hidden />
           Zur Startseite
         </ButtonLink>

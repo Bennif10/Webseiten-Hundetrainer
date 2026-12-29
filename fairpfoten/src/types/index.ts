@@ -30,7 +30,10 @@ export interface SocialLink {
 export interface DogNeed {
   id: string;
   title: string;
+  /** Kleines Symbol für die Unterseiten. */
   icon: LucideIcon;
+  /** Zeichnung für die Hundemarken auf der Startseite (statischer Import aus public/images/grundlagen). */
+  image: StaticImageData;
   points: string[];
 }
 

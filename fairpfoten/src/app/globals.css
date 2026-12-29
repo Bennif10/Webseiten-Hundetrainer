@@ -1,43 +1,46 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Fairpfoten Designsystem
-   Farben: Cremeweiß · Salbeigrün · warmes Braun · Anthrazit
+   Steffisrat Designsystem – „Der rote Faden“
+   Farben: cream = Papier · sage = warme Grautöne bis Fellschwarz ·
+   bark = Senfgelb (300) und Leinenrot (500–700)
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-literata), ui-serif, Georgia, serif;
 
-  --color-cream-50: #fdfbf7;
-  --color-cream-100: #faf6ee;
-  --color-cream-200: #f3ecdf;
-  --color-cream-300: #e9dfcc;
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f5f5f0;
+  --color-cream-200: #e9e9e1;
+  --color-cream-300: #d8d7cb;
 
-  --color-sage-50: #f2f4ed;
-  --color-sage-100: #e4e9dc;
-  --color-sage-200: #cad4bc;
-  --color-sage-300: #aab896;
-  --color-sage-400: #8b9c75;
-  --color-sage-500: #6f815a;
-  --color-sage-600: #586a45;
-  --color-sage-700: #475637;
-  --color-sage-800: #39442d;
-  --color-sage-900: #2c3423;
+  --color-sage-50: #ecece5;
+  --color-sage-100: #e2e2d9;
+  --color-sage-200: #cfcec3;
+  --color-sage-300: #b0b0a5;
+  --color-sage-400: #8a8b82;
+  --color-sage-500: #6a6d67;
+  --color-sage-600: #4c504d;
+  --color-sage-700: #333736;
+  --color-sage-800: #262928;
+  --color-sage-900: #1b1d1c;
 
-  --color-bark-200: #e6d5c3;
-  --color-bark-300: #cfae8e;
-  --color-bark-500: #9a6f4c;
-  --color-bark-600: #7e5a3c;
-  --color-bark-700: #654830;
+  --color-bark-200: #f7e3ab;
+  --color-bark-300: #efbd3c;
+  --color-bark-500: #c42434;
+  --color-bark-600: #a91d2c;
+  --color-bark-700: #861622;
 
-  --color-ink: #2a2a28;
-  --color-ink-muted: #57554f;
+  --color-ink: #1b1d1c;
+  --color-ink-muted: #505552;
 
-  --radius-4xl: 2rem;
-  --radius-5xl: 2.75rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
+  --radius-4xl: 0.5rem;
+  --radius-5xl: 0.5rem;
 
-  --shadow-soft: 0 1px 2px rgb(42 42 40 / 0.04), 0 8px 24px -8px rgb(42 42 40 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(42 42 40 / 0.05), 0 18px 40px -12px rgb(57 68 45 / 0.22);
+  --shadow-soft: 0 0 0 1px rgb(27 29 28 / 0.1);
+  --shadow-lift: 0 0 0 1px rgb(27 29 28 / 0.18);
 
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -50,6 +53,35 @@
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+@keyframes leash-unroll {
+  from {
+    clip-path: inset(-2px -200px 100% -200px);
+  }
+  to {
+    clip-path: inset(-2px -200px -2px -200px);
+  }
+}
+
+@keyframes bubble-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes dot-button-dots {
+  0% {
+    background-position:
+      0 0,
+      4px 4px;
+  }
+  100% {
+    background-position:
+      8px 0,
+      12px 4px;
   }
 }
 
@@ -68,11 +100,12 @@
   h2,
   h3,
   h4 {
-    @apply font-serif text-balance text-sage-900;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    @apply font-sans text-balance text-sage-900;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
+    overflow-wrap: break-word;
   }
 
   p {
@@ -101,6 +134,158 @@
         animation-range: entry 0% entry 40%;
       }
     }
+  }
+
+  /* Der rote Faden: gezeichnete Leine, die sich beim Scrollen abrollt.
+     Ohne Unterstützung oder bei reduzierter Bewegung ist sie sofort ganz da. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .leash {
+        animation: leash-unroll linear both;
+        /* Alle Teilstücke rollen bis zur selben Höhe (75 % des Fensters) ab – so entstehen keine Lücken. */
+        animation-timeline: view(block 0px 25%);
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+    }
+  }
+
+  /* Begrüßung beim ersten Besuch */
+  .welcome {
+    opacity: 0;
+    transition:
+      opacity 0.35s ease,
+      overlay 0.35s allow-discrete,
+      display 0.35s allow-discrete;
+  }
+  .welcome[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .welcome[open] {
+      opacity: 0;
+    }
+  }
+  html:has(.welcome[open]) {
+    overflow: hidden;
+  }
+  .bubble {
+    animation: bubble-pop 0.45s 0.25s cubic-bezier(0.34, 1.6, 0.5, 1) both;
+    transform-origin: 50% 120%;
+  }
+
+  /*
+   * From Uiverse.io by augustin_4687 - https://uiverse.io/augustin_4687/modern-husky-6
+   * MIT License, Copyright (c) augustin_4687 (Augustin Hiebel)
+   */
+  .dot-button {
+    --stone-50: #fafaf9;
+    --stone-800: #292524;
+    --face: var(--color-bark-300);
+
+    display: inline-grid;
+    font-size: 1rem;
+    cursor: pointer;
+    position: relative;
+    font-weight: bold;
+    line-height: 1;
+    padding: 1px;
+    outline: 2px solid transparent;
+    outline-offset: 5px;
+    border-radius: 0.375rem;
+    background-color: var(--stone-800);
+    color: var(--stone-800);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+    text-align: center;
+    box-shadow:
+      0.5px 0.5px 0 0 var(--stone-800),
+      1px 1px 0 0 var(--stone-800),
+      1.5px 1.5px 0 0 var(--stone-800),
+      2px 2px 0 0 var(--stone-800),
+      2.5px 2.5px 0 0 var(--stone-800),
+      3px 3px 0 0 var(--stone-800),
+      0 0 0 2px var(--stone-50),
+      0.5px 0.5px 0 2px var(--stone-50),
+      1px 1px 0 2px var(--stone-50),
+      1.5px 1.5px 0 2px var(--stone-50),
+      2px 2px 0 2px var(--stone-50),
+      2.5px 2.5px 0 2px var(--stone-50),
+      3px 3px 0 2px var(--stone-50),
+      3.5px 3.5px 0 2px var(--stone-50),
+      4px 4px 0 2px var(--stone-50);
+  }
+  .dot-button:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 2px var(--stone-50);
+  }
+  .dot-button:active,
+  .dot-button:focus-visible {
+    outline-color: var(--color-bark-300);
+  }
+  .dot-button:focus-visible {
+    outline-style: dashed;
+  }
+  .dot-button__face {
+    display: grid;
+    position: relative;
+    pointer-events: none;
+    background-color: var(--face);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.3125rem;
+  }
+  .dot-button__face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.1875rem;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(rgb(255 255 255 / 80%) 20%, transparent 20%),
+      radial-gradient(rgb(255 255 255 / 100%) 20%, transparent 20%);
+    background-position:
+      0 0,
+      4px 4px;
+    background-size: 8px 8px;
+    mix-blend-mode: hard-light;
+    animation: dot-button-dots 0.5s infinite linear;
+  }
+  .dot-button__label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    padding: 0.65rem 1.25rem;
+    gap: 0.25rem;
+    filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.25));
+  }
+  .dot-button--lg .dot-button__label {
+    padding: 0.8375rem 1.5625rem;
+    gap: 0.5rem;
+  }
+  .dot-button--icon .dot-button__label {
+    padding: 0.625rem;
+  }
+  .dot-button--grey {
+    --face: var(--color-cream-300);
+  }
+  .dot-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .dot-button__label:active {
+    transform: translateY(2px);
+  }
+
+  /* Hundemarken: hängen an der Leine und schwingen leicht */
+  .tag {
+    transform-origin: 50% -1.25rem;
+    rotate: var(--tilt, 0deg);
+    transition: rotate 0.5s cubic-bezier(0.34, 1.8, 0.5, 1);
+  }
+  .tag:hover {
+    rotate: calc(var(--tilt, 0deg) * -1);
   }
 
   .prose-legal h2 {

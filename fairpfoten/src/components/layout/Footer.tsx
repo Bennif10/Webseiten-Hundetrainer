@@ -15,12 +15,12 @@ export function Footer() {
       <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo light />
-          <p className="mt-5 max-w-xs font-serif text-xl italic text-cream-100">{siteConfig.tagline}</p>
-          <p className="mt-2 text-sm tracking-[0.2em] text-sage-300 uppercase">{siteConfig.claim}</p>
+          <p className="mt-5 max-w-xs text-2xl leading-tight font-bold text-cream-50">{siteConfig.tagline}</p>
+          <p className="mt-2 text-sage-200">{siteConfig.claim}</p>
         </div>
 
         <nav aria-label="Footer-Navigation">
-          <h2 className="font-sans text-xs font-semibold tracking-[0.22em] text-sage-300 uppercase">Seiten</h2>
+          <h2 className="text-base tracking-normal text-cream-50">Seiten</h2>
           <ul className="mt-4 space-y-2">
             {[...mainNav, { label: "Feedback geben", href: "/feedback" }].map((item) => (
               <li key={item.href}>
@@ -33,7 +33,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold tracking-[0.22em] text-sage-300 uppercase">Kontakt</h2>
+          <h2 className="text-base tracking-normal text-cream-50">Kontakt</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
               <Mail className="mt-0.5 size-4 shrink-0 text-sage-300" aria-hidden />

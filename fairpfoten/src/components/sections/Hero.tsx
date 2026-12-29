@@ -1,71 +1,79 @@
 import { ArrowRight, CalendarHeart, Check } from "lucide-react";
 import Image from "next/image";
-import heroImage from "../../../public/images/trainerin-mit-hund.jpg";
-import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import heroImage from "../../../public/images/trainerin-mit-elli-und-milla.jpg";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Leash } from "@/components/ui/Leash";
 import { siteConfig } from "@/config/site";
 import { heroIntro } from "@/data/story";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="hero-title">
-      {/* sanfter Lichtschein im Hintergrund */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 -right-40 size-[38rem] rounded-full bg-sage-200/50 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-48 -left-40 size-[30rem] rounded-full bg-bark-200/50 blur-3xl"
-      />
-
-      <Container className="relative grid items-center gap-12 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20 lg:pb-28">
-        <div className="animate-fade-up">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-sage-700/15 bg-cream-50/70 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-sage-700 uppercase">
-            {siteConfig.name} · {siteConfig.subtitle}
-          </p>
-          <h1 id="hero-title" className="text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
-            Hundetraining <em className="text-sage-600">mit Herz</em> und Haltung.
-          </h1>
-          <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed text-ink-muted">
-            {heroIntro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <ButtonLink href="/trainingsangebote" size="lg">
-              Training entdecken
-              <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-            <ButtonLink href="/anfrage" variant="secondary" size="lg">
-              <CalendarHeart className="size-4" aria-hidden />
-              Termin anfragen
-            </ButtonLink>
-            {/* Reine Anzeige im Button-Design (nicht klickbar) */}
-            <span
-              className={buttonClasses("secondary", "lg", "pointer-events-none whitespace-nowrap")}
+    <section aria-labelledby="hero-title">
+      <Container>
+        <div className="grid lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[4%]">
+          <div className="pt-8 pb-7 lg:pt-10 lg:pb-0">
+            <p className="font-bold text-bark-600">
+              {siteConfig.name} · {siteConfig.subtitle}
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-3 text-[clamp(2.4rem,12.8vw,5rem)] leading-[0.92] tracking-[-0.045em] hyphens-none lg:text-[clamp(4.6rem,7vw,5.8rem)]"
             >
-              <Check className="size-4" aria-hidden />
-              Geprüft nach §11 TSchG
-            </span>
+              Hundetraining mit Herz und Haltung.
+            </h1>
           </div>
-        </div>
 
-        <div className="relative animate-fade-up [animation-delay:150ms]">
-          <div className="relative overflow-hidden rounded-5xl shadow-lift">
-            <Image
-              src={heroImage}
-              alt="Hundetrainerin Stefanie Rathmer drückt lachend ihren Border Collie an sich – im Hintergrund sonniges Grün"
-              priority
-              placeholder="blur"
-              sizes="(min-width: 1024px) 34rem, 100vw"
-              // Ausschnitt: etwas hineingezoomt und nach links verschoben, damit Steffi und
-              // der Hund mehr Raum bekommen und weniger Baum im Hintergrund zu sehen ist.
-              className="aspect-[4/3] w-full origin-[15%_85%] scale-110 object-cover object-left"
-            />
+          {/* Die Leine fällt aus Steffis Hand und läuft unten aus dem Bild heraus. */}
+          <div className="flex flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="relative">
+              <Image
+                src={heroImage}
+                alt="Stefanie Rathmer steht lachend auf einer Sommerwiese, neben ihr sitzen ihre Border Collies Elli und Milla"
+                priority
+                placeholder="blur"
+                sizes="(min-width: 1280px) 33rem, (min-width: 1024px) 42vw, 100vw"
+                className="aspect-[3/4] w-full object-cover"
+              />
+              <Leash
+                d="M58.6 58.4 C61 64 63.5 66 63 74 C62.5 82 60 88 60 100"
+                mobile="M58.6 58.4 C61 64 64 70 63.5 78 C63 90 103 84 103 100"
+              />
+              <p className="absolute top-5 right-0 rounded-md bg-bark-300 px-4 py-2 font-bold text-sage-900 lg:top-auto lg:right-auto lg:bottom-10 lg:-left-10">
+                {siteConfig.claim}
+              </p>
+            </div>
+            <div className="relative grow max-lg:hidden">
+              <Leash d="M60 0 V100" />
+            </div>
           </div>
-          <div className="absolute -bottom-6 left-4 rounded-2xl border border-sage-900/5 bg-cream-50/95 px-5 py-4 shadow-soft backdrop-blur sm:-left-6">
-            <p className="font-serif text-2xl text-sage-800 italic">{siteConfig.claim}</p>
+
+          <div className="relative py-10 lg:pt-6 lg:pb-16">
+            <Leash d="" mobile="M103 0 V100" className="lg:hidden" />
+            <div className="max-w-xl space-y-4 font-serif text-lg leading-relaxed text-ink-muted">
+              {heroIntro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:gap-4">
+              <ButtonLink href="/trainingsangebote" variant="secondary" size="lg">
+                Training entdecken
+                <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+              <ButtonLink href="/anfrage" size="lg">
+                <CalendarHeart className="size-4" aria-hidden />
+                Termin anfragen
+              </ButtonLink>
+            </div>
+            <p className="mt-6 inline-flex items-center gap-3 rounded-md bg-bark-300 py-2.5 pr-5 pl-3 text-lg font-extrabold whitespace-nowrap sm:text-xl tracking-tight text-sage-900">
+              <span
+                aria-hidden
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-bark-500 text-cream-50"
+              >
+                <Check className="size-5" strokeWidth={3.5} />
+              </span>
+              Erlaubnis nach §&nbsp;11 TierSchG
+            </p>
           </div>
         </div>
       </Container>

@@ -49,6 +49,11 @@ export default function PrivacyPage() {
         Inhalte von Drittanbietern (z. B. Karten, Videos oder Social-Media-Plugins) eingebunden.
       </p>
       <p>
+        Beim ersten Besuch der Startseite erscheint eine Begrüßung. Damit sie danach nicht jedes Mal wiederkommt, merkt
+        sich dein Browser im lokalen Speicher (localStorage), dass du sie gesehen hast. Diese Angabe enthält keine
+        persönlichen Daten, wird nicht an mich übertragen und lässt sich jederzeit in deinem Browser löschen.
+      </p>
+      <p>
         Auf meine Seiten bei Instagram und Facebook verweise ich nur mit einfachen Links. Erst wenn du einen solchen Link
         anklickst, verlässt du diese Website; für die Verarbeitung dort ist Meta Platforms Ireland Ltd. verantwortlich.
       </p>

@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { ratingCategories } from "@/config/feedback";
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { formatMonth } from "@/lib/ratings";
 import type { Testimonial } from "@/types";
@@ -120,22 +121,12 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
             <span className="mr-1 hidden text-sm whitespace-nowrap text-ink-muted tabular-nums sm:inline" aria-hidden>
               {index + 1} / {count}
             </span>
-            <button
-              type="button"
-              onClick={() => go(-1)}
-              aria-label="Vorheriges Feedback"
-              className="grid size-11 place-items-center rounded-full border border-sage-700/20 text-sage-800 transition-colors hover:border-sage-700 hover:bg-sage-50"
-            >
+            <Button variant="secondary" size="icon" onClick={() => go(-1)} aria-label="Vorheriges Feedback">
               <ChevronLeft className="size-5" aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(1)}
-              aria-label="Nächstes Feedback"
-              className="grid size-11 place-items-center rounded-full bg-sage-700 text-cream-50 transition-colors hover:bg-sage-800"
-            >
+            </Button>
+            <Button variant="secondary" size="icon" onClick={() => go(1)} aria-label="Nächstes Feedback">
               <ChevronRight className="size-5" aria-hidden />
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -17,7 +17,7 @@ export default function InquiryPage() {
       <PageHero
         eyebrow="Anfrage"
         title="Training anfragen"
-        intro="Wähle ein Angebot und sag mir grob, wann du Zeit hast. Daraus entsteht eine fertige E-Mail – ich melde mich dann persönlich mit einem Terminvorschlag."
+        intro="Wähle ein Angebot und sag mir grob, wann du Zeit hast. Deine Anfrage kommt direkt bei mir an – ich melde mich dann persönlich mit einem Terminvorschlag."
       />
       <section className="py-12 sm:py-20">
         <Container>

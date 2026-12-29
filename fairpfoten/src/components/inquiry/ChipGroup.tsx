@@ -33,9 +33,9 @@ export function ChipGroup({ legend, name, options, multiple = true, selected, on
             <label
               key={option}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-sm transition-all duration-200 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sage-700",
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md border px-4 text-sm transition-all duration-200 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sage-700",
                 isSelected
-                  ? "border-sage-700 bg-sage-700 text-cream-50 shadow-soft"
+                  ? "border-sage-900 bg-bark-300 font-medium text-sage-900"
                   : "border-sage-900/15 bg-cream-50 text-sage-900 hover:border-sage-500",
               )}
             >

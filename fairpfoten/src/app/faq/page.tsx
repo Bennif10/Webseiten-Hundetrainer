@@ -39,7 +39,7 @@ export default function FaqPage() {
           <div className="mt-14 rounded-4xl bg-sage-50 p-8 text-center">
             <h2 className="text-3xl">Deine Frage ist nicht dabei?</h2>
             <p className="mt-3 text-ink-muted">Schreib mir einfach – ich antworte dir persönlich.</p>
-            <ButtonLink href="/kontakt" className="mt-6">
+            <ButtonLink href="/kontakt" variant="secondary" className="mt-6">
               <Mail className="size-4" aria-hidden />
               Frage stellen
             </ButtonLink>

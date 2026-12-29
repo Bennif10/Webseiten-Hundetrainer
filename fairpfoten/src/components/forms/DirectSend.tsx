@@ -1,6 +1,6 @@
 import { CheckCircle2, Info } from "lucide-react";
 import Link from "next/link";
-import { buttonClasses, Button } from "@/components/ui/Button";
+import { Button, ButtonAnchor } from "@/components/ui/Button";
 import { delivery } from "@/config/hosting";
 import { toMailtoUrl, type EmailDraft } from "@/lib/mail";
 import { sendErrorText, type SendResult } from "@/lib/send";
@@ -48,9 +48,7 @@ export function SendError({ result, draft }: { result: Exclude<SendResult, "sent
   return (
     <div role="alert" className="space-y-3 rounded-2xl border border-red-800/30 bg-red-50 p-4 text-sm text-red-900">
       <p>{sendErrorText[result]}</p>
-      <a href={toMailtoUrl(draft)} className={buttonClasses("secondary")}>
-        Mit E-Mail-Programm senden
-      </a>
+      <ButtonAnchor href={toMailtoUrl(draft)}>Mit E-Mail-Programm senden</ButtonAnchor>
     </div>
   );
 }

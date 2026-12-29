@@ -1,5 +1,11 @@
 import { Brain, Heart, HeartPulse, Moon, Signpost, Users } from "lucide-react";
 import type { DogNeed } from "@/types";
+import beschaeftigungImage from "../../public/images/grundlagen/beschaeftigung.webp";
+import gesundheitImage from "../../public/images/grundlagen/gesundheit.webp";
+import grenzenImage from "../../public/images/grundlagen/grenzen.webp";
+import ruheImage from "../../public/images/grundlagen/ruhe.webp";
+import sozialImage from "../../public/images/grundlagen/sozial.webp";
+import zuwendungImage from "../../public/images/grundlagen/zuwendung.webp";
 
 /**
  * Die sechs Grundbedürfnisse – Grundlage ist das Plakat „Was Hunde für ein
@@ -15,6 +21,7 @@ export const dogNeeds: DogNeed[] = [
     id: "ruhe",
     title: "Ruhe und Sicherheit",
     icon: Moon,
+    image: ruheImage,
     points: [
       "Ausreichend Ruhephasen und Schlaf ermöglichen",
       "Rückzugsbereiche garantieren, in denen der Hund ungestört sein darf",
@@ -25,6 +32,7 @@ export const dogNeeds: DogNeed[] = [
     id: "gesundheit",
     title: "Körperliche Gesundheit",
     icon: HeartPulse,
+    image: gesundheitImage,
     points: [
       "Optimale, bedarfsgerechte Ernährung",
       "Regelmäßige Gesundheitsvorsorge",
@@ -35,6 +43,7 @@ export const dogNeeds: DogNeed[] = [
     id: "beschaeftigung",
     title: "Beschäftigung und Entwicklung",
     icon: Brain,
+    image: beschaeftigungImage,
     points: [
       "Adäquate Beschäftigung entsprechend der Persönlichkeit und den Fähigkeiten",
       "Körperliche und geistige Auslastung mit Augenmaß",
@@ -45,6 +54,7 @@ export const dogNeeds: DogNeed[] = [
     id: "sozial",
     title: "Entspanntes Miteinander",
     icon: Users,
+    image: sozialImage,
     points: [
       "Familiäres Umfeld und Gesellschaft",
       "Soziale Kontakte",
@@ -55,12 +65,14 @@ export const dogNeeds: DogNeed[] = [
     id: "zuwendung",
     title: "Nähe und Vertrauen",
     icon: Heart,
+    image: zuwendungImage,
     points: ["Zuneigung zeigen", "Wertschätzung und Verständnis", "Vertrauen und eine sichere Beziehung aufbauen"],
   },
   {
     id: "grenzen",
     title: "Grenzen und Freiräume",
     icon: Signpost,
+    image: grenzenImage,
     points: [
       "Klare und verlässliche Grenzen vermitteln",
       "Freiräume und größtmögliche Selbstständigkeit ermöglichen",

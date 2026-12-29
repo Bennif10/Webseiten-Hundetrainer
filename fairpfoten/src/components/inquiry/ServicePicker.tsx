@@ -25,7 +25,7 @@ export function ServicePicker({ services, selected, onSelect, error }: ServicePi
               className={cn(
                 "relative flex cursor-pointer gap-3 rounded-2xl border p-4 transition-all duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sage-700",
                 isSelected
-                  ? "border-sage-700 bg-sage-50 shadow-soft"
+                  ? "border-sage-900 bg-bark-200/40"
                   : "border-sage-900/12 bg-cream-50 hover:border-sage-500",
               )}
             >
@@ -41,7 +41,7 @@ export function ServicePicker({ services, selected, onSelect, error }: ServicePi
                 aria-hidden
                 className={cn(
                   "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border transition-colors",
-                  isSelected ? "border-sage-700 bg-sage-700 text-cream-50" : "border-sage-900/25",
+                  isSelected ? "border-sage-900 bg-bark-300 text-sage-900" : "border-sage-900/25",
                 )}
               >
                 {isSelected && <Check className="size-3" strokeWidth={3} />}

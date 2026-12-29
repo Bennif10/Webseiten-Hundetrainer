@@ -1,11 +1,10 @@
-import { Check } from "lucide-react";
 import { ContactCta } from "@/components/sections/ContactCta";
+import { NeedTags } from "@/components/sections/NeedsGrid";
 import { PageHero } from "@/components/sections/PageHero";
-import { ServiceCard } from "@/components/sections/ServiceCard";
+import { ServiceRow } from "@/components/sections/ServiceRow";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Leash } from "@/components/ui/Leash";
 import { siteConfig } from "@/config/site";
-import { dogNeeds } from "@/data/needs";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -25,14 +24,14 @@ export default function ServicesPage() {
         intro="Es gibt kein Patentrezept: Jedes Training richtet sich nach euch als Mensch-Hund-Team. Wenn du die Arbeit nach der Hundeteamschule Anita Balser noch nicht kennst, starten wir in der Regel mit einem Intensivtag."
       />
 
-      <section className="py-20 sm:py-24" aria-labelledby="offers-title">
+      <section className="py-10 sm:py-14" aria-labelledby="offers-title">
         <Container>
           <h2 id="offers-title" className="sr-only">
             Alle Angebote
           </h2>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, i) => (
-              <ServiceCard key={service.id} service={service} index={i} />
+          <div className="border-b-2 border-sage-900">
+            {services.map((service) => (
+              <ServiceRow key={service.id} service={service} />
             ))}
           </div>
           <div className="mt-10 space-y-2 rounded-3xl bg-sage-50 p-6 text-sm leading-relaxed text-sage-900">
@@ -44,38 +43,25 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="bg-cream-50 py-20 sm:py-28" aria-labelledby="focus-title">
+      <section className="overflow-x-clip bg-sage-900 text-cream-50" aria-labelledby="focus-title">
         <Container>
-          <SectionHeading
-            id="focus-title"
-            eyebrow="Worauf es im Training ankommt"
-            title="Sechs Grundbedürfnisse als Fundament"
-            intro="Unabhängig vom Angebot: Diese Grundlagen fließen in jedes Training ein."
-          />
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-            {dogNeeds.map(({ id, title, icon: Icon, points }) => (
-              <div key={id} className="reveal">
-                <div className="flex items-center gap-3">
-                  <Icon className="size-5 text-sage-600" strokeWidth={1.5} aria-hidden />
-                  <h3 className="text-2xl">{title}</h3>
-                </div>
-                <ul className="mt-3 space-y-2 border-l border-sage-200 pl-5">
-                  {points.map((p) => (
-                    <li key={p} className="flex gap-2 text-[0.95rem] leading-relaxed text-ink-muted">
-                      <Check className="mt-1 size-3.5 shrink-0 text-sage-500" aria-hidden />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="relative pt-20 pb-12 lg:pt-32 lg:pb-16">
+            <Leash d="M12 0 V100" mobile="M-3 0 V100" />
+            <div className="lg:ml-[26%]">
+              <p className="font-bold text-bark-300">Worauf es im Training ankommt</p>
+              <h2 id="focus-title" className="mt-3 text-[2.4rem] leading-[0.98] text-cream-50 sm:text-7xl">
+                Sechs Grundbedürfnisse als Fundament
+              </h2>
+              <p className="mt-5 font-serif text-xl text-sage-200">
+                Unabhängig vom Angebot: Diese Grundlagen fließen in jedes Training ein.
+              </p>
+            </div>
           </div>
+          <NeedTags />
         </Container>
       </section>
 
-      <div className="pt-20 sm:pt-28">
-        <ContactCta />
-      </div>
+      <ContactCta />
     </>
   );
 }

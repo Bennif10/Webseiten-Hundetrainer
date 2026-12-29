@@ -28,7 +28,7 @@ export function StarInput({ name, label, question, value, onChange, error }: Sta
       aria-describedby={error ? `${name}-error` : undefined}
     >
       <legend className="sr-only">{label}</legend>
-      <p className="font-serif text-xl text-sage-900" aria-hidden>
+      <p className="text-xl font-bold text-sage-900" aria-hidden>
         {label}
       </p>
       <p className="mt-1 text-sm text-ink-muted">{question}</p>

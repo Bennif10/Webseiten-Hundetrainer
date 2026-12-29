@@ -1,34 +1,37 @@
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Leash } from "@/components/ui/Leash";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { featuredServices } from "@/data/services";
-import { ServiceCard } from "./ServiceCard";
+import { ServiceRow } from "./ServiceRow";
 
 export function ServicesPreview() {
   return (
-    <section className="py-20 sm:py-28" aria-labelledby="services-title">
+    <section aria-labelledby="services-title">
       <Container>
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="relative py-20 lg:py-32">
+          <Leash d="M-1.8 0 V100" mobile="M-3 0 V100" />
           <SectionHeading
             id="services-title"
             eyebrow="Trainingsangebote"
             title="Der Einstieg: ein Tag, der viel bewegt"
             intro="Wenn du die Arbeit nach der Hundeteamschule Anita Balser noch nicht kennst, starten wir in der Regel mit einem Intensivtag – allein oder in der kleinen Gruppe."
           />
-          <ButtonLink href="/trainingsangebote" variant="secondary" className="self-start md:self-auto">
-            Alle Angebote
-            <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
+          <div className="mt-12 border-b-2 border-sage-900 lg:mt-16">
+            {featuredServices.map((service) => (
+              <ServiceRow key={service.id} service={service} />
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col items-start justify-between gap-6 lg:flex-row">
+            <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">{siteConfig.pricingNote}</p>
+            <ButtonLink href="/trainingsangebote" variant="secondary" className="shrink-0">
+              Alle Angebote
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+          </div>
         </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {featuredServices.map((service, i) => (
-            <ServiceCard key={service.id} service={service} index={i} />
-          ))}
-        </div>
-        <p className="mt-6 text-sm text-ink-muted">{siteConfig.pricingNote}</p>
       </Container>
     </section>
   );
