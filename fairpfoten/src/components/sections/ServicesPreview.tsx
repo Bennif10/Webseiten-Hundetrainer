@@ -16,7 +16,7 @@ export function ServicesPreview() {
           <SectionHeading
             id="services-title"
             eyebrow="Trainingsangebote"
-            title="Der Einstieg: ein Tag, der viel bewegt"
+            title="Der Einstieg: gemeinsam loslegen"
             intro="Wenn du die Arbeit nach der Hundeteamschule Anita Balser noch nicht kennst, starten wir in der Regel mit einem Intensivtag – allein oder in der kleinen Gruppe."
           />
           <div className="mt-12 border-b-2 border-sage-900 lg:mt-16">

@@ -54,14 +54,24 @@ export function SendError({ result, draft }: { result: Exclude<SendResult, "sent
 }
 
 /** Bestätigung – zeigt bewusst keine Eingaben mehr an. */
-export function SendSuccess({ title, text, onReset }: { title: string; text: string; onReset: () => void }) {
+export function SendSuccess({
+  title,
+  text,
+  onReset,
+  resetLabel = "Neue Nachricht schreiben",
+}: {
+  title: string;
+  text: string;
+  onReset: () => void;
+  resetLabel?: string;
+}) {
   return (
     <div className="mx-auto max-w-2xl rounded-4xl bg-cream-50 p-7 shadow-soft sm:p-10" role="status">
       <CheckCircle2 className="size-11 text-sage-600" aria-hidden />
       <h2 className="mt-4 text-4xl">{title}</h2>
       <p className="mt-4 leading-relaxed text-ink-muted">{text}</p>
       <Button variant="secondary" className="mt-6" onClick={onReset}>
-        Neue Nachricht schreiben
+        {resetLabel}
       </Button>
     </div>
   );

@@ -41,5 +41,6 @@ Keine Formularinhalte. Nur die Missbrauchsbremse legt einen HMAC der IP-Adresse 
 höchstens 5 Anfragen pro Stunde und IP, 40 insgesamt). Die E-Mail selbst liegt in Steffis Postfach: Erledigte
 Anfragen regelmäßig löschen.
 
-Das Feedbackformular öffnet weiterhin das E-Mail-Programm, damit die Original-E-Mail als Nachweis für Echtheit und
-Einwilligung dient.
+Auch das Feedbackformular sendet direkt. Wer der Veröffentlichung zustimmt, gibt dafür eine E-Mail-Adresse an: Die
+Feedback-E-Mails mit Zustimmung aufbewahren, solange die Bewertung online ist. Sie sind der Nachweis für Echtheit und
+Einwilligung.

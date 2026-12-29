@@ -7,13 +7,16 @@ export type SendResult = "sent" | "rate" | "invalid" | "unknown" | "failed";
 export const sendErrorText: Record<Exclude<SendResult, "sent">, string> = {
   rate: "Gerade wurden zu viele Anfragen verschickt. Bitte versuch es in einer Stunde noch einmal oder nutze dein E-Mail-Programm.",
   invalid: "Deine Angaben konnten so nicht verarbeitet werden. Bitte prüfe deine E-Mail-Adresse und kürze lange Texte.",
-  unknown: "Es kam keine Rückmeldung. Deine Nachricht ist möglicherweise trotzdem angekommen. Frag im Zweifel kurz telefonisch nach.",
+  unknown:
+    "Es kam keine Rückmeldung. Deine Nachricht ist möglicherweise trotzdem angekommen. Frag im Zweifel kurz telefonisch nach.",
   failed: "Deine Nachricht konnte leider nicht gesendet werden. Deine Eingaben sind noch da.",
 };
 
 /** Sendet den Entwurf genau so, wie ihn die Vorschau zeigt. */
 export async function sendDraft(draft: EmailDraft, replyTo: string, website: string): Promise<SendResult> {
-  return delivery === "web3forms" ? sendViaWeb3Forms(draft, replyTo, website) : sendViaWebspace(draft, replyTo, website);
+  return delivery === "web3forms"
+    ? sendViaWeb3Forms(draft, replyTo, website)
+    : sendViaWebspace(draft, replyTo, website);
 }
 
 async function sendViaWeb3Forms(draft: EmailDraft, replyTo: string, website: string): Promise<SendResult> {
@@ -28,8 +31,8 @@ async function sendViaWeb3Forms(draft: EmailDraft, replyTo: string, website: str
         access_key: web3forms.accessKey,
         subject: draft.subject,
         from_name: `Website ${siteConfig.name} ${siteConfig.subtitle}`,
-        // Web3Forms setzt diese Adresse als Antwortadresse
-        email: replyTo,
+        // Web3Forms setzt diese Adresse als Antwortadresse (beim Feedback freiwillig)
+        ...(replyTo ? { email: replyTo } : {}),
         message: draft.body,
       }),
       credentials: "omit",
@@ -50,7 +53,12 @@ async function sendViaWebspace(draft: EmailDraft, replyTo: string, website: stri
     res = await fetch(formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ replyTo, subject: draft.subject, body: draft.body, website }),
+      body: JSON.stringify({
+        replyTo: replyTo || siteConfig.contact.email,
+        subject: draft.subject,
+        body: draft.body,
+        website,
+      }),
       credentials: "omit",
       signal: AbortSignal.timeout(45_000),
     });

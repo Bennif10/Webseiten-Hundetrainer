@@ -11,7 +11,9 @@ export function buildFeedbackEmail(req: FeedbackRequest): EmailDraft {
 
   const ratingLines = ratingCategories.map(({ id, label }) => {
     const value = req.ratings[id];
-    return value ? `• ${label}: ${starString(value)} (${value}/5 – ${ratingLabels[value]})` : `• ${label}: [noch offen]`;
+    return value
+      ? `• ${label}: ${starString(value)} (${value}/5 – ${ratingLabels[value]})`
+      : `• ${label}: [noch offen]`;
   });
 
   const publishLine = !req.publish
@@ -29,6 +31,7 @@ export function buildFeedbackEmail(req: FeedbackRequest): EmailDraft {
     "",
     ...(req.comment?.trim() ? ["Mein Kommentar:", req.comment.trim(), ""] : []),
     `Darf mein Feedback auf der Website erscheinen? ${publishLine}`,
+    ...(req.email?.trim() ? [`Meine E-Mail-Adresse (wird nicht veröffentlicht): ${req.email.trim()}`] : []),
     "",
     tpl.signOff,
     name || "",

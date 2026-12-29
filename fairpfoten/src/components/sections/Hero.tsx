@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarHeart, Check } from "lucide-react";
+import { ArrowRight, CalendarHeart, Check, Phone } from "lucide-react";
 import Image from "next/image";
 import heroImage from "../../../public/images/trainerin-mit-elli-und-milla.jpg";
 import { ButtonLink } from "@/components/ui/Button";
@@ -48,15 +48,19 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative py-10 lg:pt-6 lg:pb-16">
+          <div className="relative py-10 lg:pt-5 lg:pb-16">
             <Leash d="" mobile="M103 0 V100" className="lg:hidden" />
             <div className="max-w-xl space-y-4 font-serif text-lg leading-relaxed text-ink-muted">
               {heroIntro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
+            <p className="mt-5 flex items-start gap-3 leading-snug font-bold">
+              <Phone className="mt-0.5 size-5 shrink-0 text-bark-500" aria-hidden />
+              Kostenloses Erstgespräch am Telefon, ca. 10 Minuten
+            </p>
             {/* Die Erlaubnis ist immer so breit wie die Buttons darüber. */}
-            <div className="mt-8 sm:w-fit">
+            <div className="mt-4 sm:w-fit">
               <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
                 <ButtonLink href="/trainingsangebote" variant="secondary" size="lg">
                   Training entdecken
@@ -67,7 +71,7 @@ export function Hero() {
                   Termin anfragen
                 </ButtonLink>
               </div>
-              <p className="mt-6 flex items-center justify-center gap-3 rounded-md bg-bark-300 px-3 py-2.5 text-lg font-extrabold whitespace-nowrap sm:text-xl tracking-tight text-sage-900">
+              <p className="mt-5 flex items-center justify-center gap-3 rounded-md bg-bark-300 px-3 py-2.5 text-lg font-extrabold whitespace-nowrap sm:text-xl tracking-tight text-sage-900">
                 <span
                   aria-hidden
                   className="grid size-8 shrink-0 place-items-center rounded-full bg-bark-500 text-cream-50"

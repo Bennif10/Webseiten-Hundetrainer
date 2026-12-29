@@ -103,6 +103,7 @@ export interface FeedbackRequest {
   ratings: Partial<Ratings>;
   comment?: string;
   name?: string;
+  email?: string;
   publish?: string;
 }
 
