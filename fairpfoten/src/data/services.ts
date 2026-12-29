@@ -68,7 +68,8 @@ const allServices: TrainingService[] = [
       "Der Intensivtag in der kleinen Gruppe: Ihr startet gemeinsam mit anderen Teams in die Arbeit nach der Hundeteamschule Anita Balser (HTS).",
     audience: "Ab 2 Mensch-Hund-Teams, die die Arbeit nach HTS noch nicht kennen.",
     duration: "4 Stunden",
-    price: "bei 3 Teams 165 € · bei 2 Teams 195 €",
+    // Vorläufig: 165 € bei 3 Teams, 195 € bei 2 Teams – offen, ob pro Team
+    price: "Preis auf Anfrage · je nach Anzahl der Teams",
     sortPrice: 165,
     featured: true,
     inquiryQuestions: [{ id: "anzahl-teams", label: "Mit wie vielen Teams kommt ihr?", placeholder: "z. B. 2" }],

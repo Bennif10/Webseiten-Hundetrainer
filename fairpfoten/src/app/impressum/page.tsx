@@ -48,7 +48,7 @@ export default function ImprintPage() {
       </p>
 
       <h2>Bildnachweise</h2>
-      <p>Fotos: {trainer.name}</p>
+      <p>Fotos und Zeichnungen: privat</p>
     </LegalPage>
   );
 }

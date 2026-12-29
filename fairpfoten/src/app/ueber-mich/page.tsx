@@ -1,6 +1,6 @@
 import { Award, Dog as DogIcon, Sparkles } from "lucide-react";
 import Image from "next/image";
-import portrait from "../../../public/images/trainerin-mit-elli-und-milla.jpg";
+import portrait from "../../../public/images/steffi-elli-milla-zeichnung.webp";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { NeedTags } from "@/components/sections/NeedsGrid";
 import { PageHero } from "@/components/sections/PageHero";
@@ -55,13 +55,16 @@ export default function AboutPage() {
       <section className="py-20 sm:py-28" aria-labelledby="intro-title">
         <Container className="grid items-start gap-12 md:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div className="relative mx-auto w-full max-w-sm md:sticky md:top-28 md:max-w-none">
-            <Image
-              src={portrait}
-              alt="Stefanie Rathmer steht lachend auf einer Sommerwiese, neben ihr sitzen ihre Border Collies Elli und Milla"
-              placeholder="blur"
-              sizes="(min-width: 768px) 26rem, 90vw"
-              className="photo-frame aspect-[3/4] w-full object-cover"
-            />
+            {/* Rahmen als echte Fläche statt Schatten: weiße Zeichnung auf weißem Rand, sonst blitzt eine Naht durch. */}
+            <div className="-m-2.5 rounded-xl border-2 border-sage-900 bg-white p-2 shadow-[5px_5px_0_var(--color-sage-900)]">
+              <Image
+                src={portrait}
+                alt="Zeichnung: Stefanie Rathmer steht lachend auf einer Wiese, neben ihr sitzen ihre Border Collies Elli und Milla"
+                placeholder="blur"
+                sizes="(min-width: 768px) 26rem, 90vw"
+                className="w-full"
+              />
+            </div>
           </div>
           <div>
             <h2 id="intro-title" className="text-4xl leading-tight sm:text-5xl">
