@@ -1,6 +1,6 @@
 import { Award, Dog as DogIcon, Sparkles } from "lucide-react";
 import Image from "next/image";
-import portrait from "../../../public/images/steffi-elli-milla-zeichnung.webp";
+import portrait from "../../../public/images/steffi-kniend-mit-elli-und-milla.jpg";
 import { ContactCta } from "@/components/sections/ContactCta";
 import { NeedTags } from "@/components/sections/NeedsGrid";
 import { PageHero } from "@/components/sections/PageHero";
@@ -58,10 +58,10 @@ export default function AboutPage() {
           <div className="relative mx-auto w-full max-w-sm md:sticky md:top-28 md:max-w-none">
             <Image
               src={portrait}
-              alt="Zeichnung: Stefanie Rathmer steht lachend auf einer Wiese, neben ihr sitzen ihre Border Collies Elli und Milla"
+              alt="Stefanie Rathmer kniet lachend auf einem Feldweg zwischen ihren Border Collies Elli und Milla"
               placeholder="blur"
               sizes="(min-width: 768px) 26rem, 90vw"
-              className="w-full"
+              className="photo-frame aspect-[3/4] w-full object-cover"
             />
           </div>
           <div>
