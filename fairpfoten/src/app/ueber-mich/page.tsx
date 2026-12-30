@@ -14,9 +14,9 @@ import { aboutText, dogs, htsPhilosophy, qualifications } from "@/data/people";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Über mich",
+  title: "Hundetrainerin Stefanie Rathmer",
   description:
-    "Lerne Stefanie Rathmer kennen – Hundetrainerin nach der Hundeteamschule Anita Balser in Ebersbach und Umgebung: Philosophie, Qualifikationen und ihre Border Collies Elli und Milla.",
+    "Stefanie Rathmer, Hundetrainerin nach der Hundeteamschule Anita Balser in Ebersbach an der Fils: Philosophie, Qualifikationen und ihre Hunde.",
   path: "/ueber-mich",
 });
 

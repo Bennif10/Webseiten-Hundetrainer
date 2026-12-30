@@ -7,9 +7,9 @@ import { faqItems } from "@/data/faq";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Häufige Fragen",
+  title: "Häufige Fragen zum Hundetraining",
   description:
-    "Antworten auf häufige Fragen rund um das Hundetraining bei Steffisrat: Erstgespräch, Ablauf, Trainingsort und Terminabsagen.",
+    "Antworten auf häufige Fragen rund um das Hundetraining bei Steffisrat in Ebersbach an der Fils: Erstgespräch, Ablauf, Trainingsort und Terminabsagen.",
   path: "/faq",
 });
 

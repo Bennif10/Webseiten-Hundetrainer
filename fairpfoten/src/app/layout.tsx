@@ -19,7 +19,7 @@ const literata = Literata({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} ${siteConfig.subtitle} – ${siteConfig.tagline}`,
+    default: `${siteConfig.name} ${siteConfig.subtitle} – mit Herz und Haltung | ${siteConfig.address.city}`,
     template: `%s | ${siteConfig.name} ${siteConfig.subtitle}`,
   },
   description: siteConfig.description,

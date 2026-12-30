@@ -9,9 +9,9 @@ import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Trainingsangebote",
+  title: "Hundetraining: Angebote und Preise",
   description:
-    "Gassi-Service, Telefonberatung, Walk & Talk, Lernkontrolle, Gruppen- und Einzelintensivtag, Welpenpaket und Seminare: die Angebote von Steffisrat Hundetraining in Ebersbach und Umgebung – mit Preisen.",
+    "Hundetraining in Ebersbach an der Fils, Kreis Göppingen: Einzel- und Gruppenintensivtag, Welpenpaket, Walk & Talk, Gassi-Service – mit Preisen.",
   path: "/trainingsangebote",
 });
 

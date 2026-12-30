@@ -26,8 +26,9 @@ export const siteConfig = {
   tagline: "mit Herz und Haltung.",
   /** Kernbotschaft aus dem Referenzplakat. */
   claim: "Individuell. Fair. Klar. Mit Herz.",
+  /** Text für Suchmaschinen und KI-Suchen (ca. 150 Zeichen); auf der Seite selbst nicht sichtbar. */
   description:
-    "Steffisrat Hundetraining in Ebersbach und Umgebung – mit Herz und Haltung. Training nach der Hundeteamschule Anita Balser: fair, klar und individuell für jedes Mensch-Hund-Team.",
+    "Hundetrainerin in Ebersbach an der Fils, Kreis Göppingen: Einzel- und Gruppentraining, Welpenpaket und Hausbesuche – fair, klar und individuell.",
   /** Wird für Sitemap, Open Graph und kanonische URLs verwendet. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.steffisrat-hundetraining.de",
   locale: "de_DE",

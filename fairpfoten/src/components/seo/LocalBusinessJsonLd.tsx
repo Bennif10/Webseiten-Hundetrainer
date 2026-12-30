@@ -23,6 +23,7 @@ export function LocalBusinessJsonLd() {
       streetAddress: address.street,
       postalCode: address.postalCode,
       addressLocality: address.city,
+      addressRegion: "Baden-Württemberg",
       addressCountry: "DE",
     },
   };
